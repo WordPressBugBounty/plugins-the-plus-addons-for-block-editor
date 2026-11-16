@@ -286,3 +286,122 @@ function tpgbTabsA11y( scope ) {
 document.addEventListener( 'DOMContentLoaded', function () {
 	tpgbTabsA11y( document );
 } );
+
+/**
+ * Tabs / Tours in-page anchor support.
+ *
+ * An anchor whose target sits inside a tab panel could not be reached: the
+ * inactive panel is display:none, so the browser has nothing to scroll to,
+ * and nothing opened the tab that holds the target. The link appeared to
+ * work only when opened in a new tab or window, because that is a fresh
+ * page load.
+ *
+ * This opens the tab containing the target (outermost first, so nested tabs
+ * work), then scrolls. It runs on load, on hashchange, and on same-page
+ * anchor clicks, the last being the case a load-time handler cannot cover.
+ *
+ * A hash pointing at a tab header itself is left alone, so the existing
+ * header handling keeps ownership of it.
+ */
+function tpgbTabsActivateForHash( hash ) {
+	if ( ! hash || '#' === hash ) {
+		return false;
+	}
+
+	var target = null;
+	try {
+		target = document.getElementById( hash.slice( 1 ) ) || document.querySelector( hash );
+	} catch ( e ) {
+		return false;
+	}
+	if ( ! target || ! target.closest ) {
+		return false;
+	}
+	if ( target.classList && target.classList.contains( 'tpgb-tab-header' ) ) {
+		return false;
+	}
+
+	var panel = target.closest( '.tpgb-tab-content' );
+	if ( ! panel ) {
+		return false;
+	}
+
+	// Collect nested panels outermost first, otherwise opening an outer tab
+	// re-hides the inner one we just opened.
+	var chain = [];
+	var node  = panel;
+	while ( node ) {
+		chain.unshift( node );
+		var parent = node.parentElement;
+		node = parent && parent.closest ? parent.closest( '.tpgb-tab-content' ) : null;
+	}
+
+	chain.forEach( function ( item ) {
+		var wrapper = item.closest( '.tpgb-tabs-wrapper' );
+		if ( ! wrapper ) {
+			return;
+		}
+
+		var index  = item.getAttribute( 'data-tab' );
+		var header = wrapper.querySelector( ".tpgb-tabs-nav .tpgb-tab-header[data-tab='" + index + "']" );
+
+		if ( header && ! header.classList.contains( 'active' ) ) {
+			if ( 'yes' === wrapper.dataset.tabHover ) {
+				header.dispatchEvent( new Event( 'mouseover', { bubbles: true } ) );
+			} else {
+				header.click();
+			}
+		}
+
+		// Mobile accordion presents the same panels under their own titles.
+		var mobile = wrapper.querySelector(
+			".tpgb-tabs-content-wrapper .tab-mobile-title[data-tab='" + index + "']"
+		);
+		if ( mobile && ! mobile.classList.contains( 'active' ) && window.innerWidth <= 600 ) {
+			mobile.click();
+		}
+	} );
+
+	// Let the panel become visible before measuring it.
+	window.requestAnimationFrame( function () {
+		window.requestAnimationFrame( function () {
+			target.scrollIntoView( { behavior: 'smooth', block: 'start' } );
+		} );
+	} );
+
+	return true;
+}
+
+document.addEventListener( 'DOMContentLoaded', function () {
+	tpgbTabsActivateForHash( window.location.hash );
+} );
+
+window.addEventListener( 'hashchange', function () {
+	tpgbTabsActivateForHash( window.location.hash );
+} );
+
+// Clicking a link whose hash is already current fires no hashchange, so the
+// click is handled directly rather than relying on that event.
+document.addEventListener( 'click', function ( e ) {
+	var link = e.target && e.target.closest ? e.target.closest( 'a[href*="#"]' ) : null;
+	if ( ! link ) {
+		return;
+	}
+
+	var hash = link.hash;
+	if ( ! hash || '#' === hash ) {
+		return;
+	}
+
+	// Only same-document links.
+	if ( link.pathname !== window.location.pathname || link.host !== window.location.host ) {
+		return;
+	}
+
+	if ( tpgbTabsActivateForHash( hash ) ) {
+		e.preventDefault();
+		if ( window.history && window.history.replaceState ) {
+			window.history.replaceState( null, '', hash );
+		}
+	}
+} );

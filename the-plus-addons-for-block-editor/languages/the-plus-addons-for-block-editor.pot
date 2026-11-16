@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv3.
 msgid ""
 msgstr ""
-"Project-Id-Version: Nexter Blocks 5.0.9\n"
+"Project-Id-Version: Nexter Blocks 5.0.10\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/the-plus-addons-for-block-editor\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-10-28T11:36:17+00:00\n"
+"POT-Creation-Date: 2026-11-13T07:02:02+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: the-plus-addons-for-block-editor\n"
@@ -375,14 +375,14 @@ msgid "Button Image"
 msgstr ""
 
 #. translators: %d: number of search results found.
-#: classes/blocks/tp-search-bar/index.php:1111
+#: classes/blocks/tp-search-bar/index.php:1121
 #, php-format
 msgid "You have %d result but select reusable block for layout"
 msgid_plural "You have %d results but select reusable block for layout"
 msgstr[0] ""
 msgstr[1] ""
 
-#: classes/blocks/tp-search-bar/index.php:1183
+#: classes/blocks/tp-search-bar/index.php:1193
 msgid "Thumb Image"
 msgstr ""
 
@@ -431,16 +431,36 @@ msgstr ""
 
 #: classes/blocks/tp-social-feed/index.php:236
 #: classes/blocks/tp-social-feed/index.php:239
-#: classes/blocks/tp-social-reviews/index.php:167
-msgid "All Social Feed"
+msgid "No social feed posts to display yet. Add a feed source and connect an account in the block settings."
+msgstr ""
+
+#: classes/blocks/tp-social-feed/index.php:382
+msgid "Add a Facebook access token in the block settings to display this feed."
+msgstr ""
+
+#: classes/blocks/tp-social-feed/index.php:385
+msgid "Add a Facebook Page ID in the block settings to display this feed."
 msgstr ""
 
 #: classes/blocks/tp-social-feed/index.php:539
+#: classes/blocks/tp-social-reviews/index.php:365
 msgid "Something Wrong"
 msgstr ""
 
 #: classes/blocks/tp-social-icons/index.php:93
 msgid "Custom Icon"
+msgstr ""
+
+#: classes/blocks/tp-social-reviews/index.php:167
+msgid "No reviews to display yet. Add a review source and connect an account in the block settings."
+msgstr ""
+
+#: classes/blocks/tp-social-reviews/index.php:261
+msgid "Add a Facebook access token in the block settings to display these reviews."
+msgstr ""
+
+#: classes/blocks/tp-social-reviews/index.php:264
+msgid "Add a Facebook Page ID in the block settings to display these reviews."
 msgstr ""
 
 #: classes/blocks/tp-stylist-list/index.php:106
@@ -565,8 +585,8 @@ msgid "On view trigger: "
 msgstr ""
 
 #: classes/extras/tpgb-wdk-widgets-api.php:105
-#: classes/tp-admin.php:211
-#: classes/tp-admin.php:235
+#: classes/tp-admin.php:274
+#: classes/tp-admin.php:298
 #: includes/plus-settings-options.php:831
 #: includes/plus-settings-options.php:2584
 #: includes/plus-settings-options.php:2805
@@ -584,23 +604,60 @@ msgstr ""
 msgid "Success"
 msgstr ""
 
-#: classes/extras/tpgb-wdk-widgets-api.php:372
+#: classes/extras/tpgb-wdk-widgets-api.php:358
+#: classes/extras/tpgb-wdk-widgets-api.php:359
+msgid "Invalid widget."
+msgstr ""
+
+#: classes/extras/tpgb-wdk-widgets-api.php:384
 msgid "Update Saved Successfully"
 msgstr ""
 
-#: classes/extras/tpgb-wdk-widgets-api.php:373
+#: classes/extras/tpgb-wdk-widgets-api.php:385
 msgid "Success! Update Saved"
 msgstr ""
 
-#: classes/tp-admin.php:113
+#: classes/tp-admin.php:116
+msgid "AI Content & Image Generation"
+msgstr ""
+
+#: classes/tp-admin.php:117
+msgid "100+ AI Abilities (MCP)"
+msgstr ""
+
+#: classes/tp-admin.php:118
+msgid "120+ Gutenberg Blocks"
+msgstr ""
+
+#: classes/tp-admin.php:119
+msgid "27 WooCommerce Blocks"
+msgstr ""
+
+#: classes/tp-admin.php:124
+msgid "Black Friday"
+msgstr ""
+
+#: classes/tp-admin.php:126
+msgid "Black Friday Sale: Build WordPress Pages With AI, Get Nexter Blocks Pro at Up to 40% OFF"
+msgstr ""
+
+#: classes/tp-admin.php:127
+msgid "Our biggest sale of the year is live. Generate content and images with AI, or build full pages from one prompt, using 120+ Gutenberg blocks."
+msgstr ""
+
+#: classes/tp-admin.php:133
+msgid "Get Offer"
+msgstr ""
+
+#: classes/tp-admin.php:176
 msgid "Upgrade to Nexter Blocks Pro"
 msgstr ""
 
-#: classes/tp-admin.php:114
+#: classes/tp-admin.php:177
 msgid "Nexter Blocks free features are just the tip of the iceberg. Unlock powerful tools like Login Form, Form Builder, Mega Menu Builder, Popup Builder, and many more."
 msgstr ""
 
-#: classes/tp-admin.php:115
+#: classes/tp-admin.php:178
 #: assets/js/admin/blocks-essential.js:1
 #: assets/js/admin/blocks-pro.js:1
 #: assets/js/admin/blocks.js:1
@@ -610,11 +667,11 @@ msgstr ""
 msgid "Upgrade Now"
 msgstr ""
 
-#: classes/tp-admin.php:116
+#: classes/tp-admin.php:179
 msgid "Compare Free vs Pro"
 msgstr ""
 
-#: classes/tp-admin.php:133
+#: classes/tp-admin.php:196
 #: dashboard/build/522.js:1
 #: dashboard/build/index.js:2
 #: dashboard/build/index.js:5
@@ -622,63 +679,63 @@ msgstr ""
 msgid "Settings"
 msgstr ""
 
-#: classes/tp-admin.php:134
+#: classes/tp-admin.php:197
 msgid "Free vs Pro"
 msgstr ""
 
-#: classes/tp-admin.php:135
+#: classes/tp-admin.php:198
 msgid "Need Help?"
 msgstr ""
 
-#: classes/tp-admin.php:140
+#: classes/tp-admin.php:203
 #: assets/js/admin/blocks.js:1
 msgid "Upgrade PRO"
 msgstr ""
 
-#: classes/tp-admin.php:161
+#: classes/tp-admin.php:224
 msgid "To continue using all latest features smoothly, please update Nexter Extension to version 4.4.0 or higher."
 msgstr ""
 
-#: classes/tp-admin.php:178
+#: classes/tp-admin.php:241
 msgid "Visit Plugin site"
 msgstr ""
 
-#: classes/tp-admin.php:179
+#: classes/tp-admin.php:242
 msgid "Docs"
 msgstr ""
 
-#: classes/tp-admin.php:180
+#: classes/tp-admin.php:243
 msgid "Video Tutorials"
 msgstr ""
 
-#: classes/tp-admin.php:181
+#: classes/tp-admin.php:244
 msgid "Join Community"
 msgstr ""
 
-#: classes/tp-admin.php:182
+#: classes/tp-admin.php:245
 #: assets/js/admin/blocks.js:1
 msgid "What's New?"
 msgstr ""
 
-#: classes/tp-admin.php:183
+#: classes/tp-admin.php:246
 #: assets/js/admin/blocks.js:1
 msgid "Request Feature"
 msgstr ""
 
-#: classes/tp-admin.php:207
-#: classes/tp-admin.php:231
+#: classes/tp-admin.php:270
+#: classes/tp-admin.php:294
 msgid "Invalid nonce. Unauthorized request."
 msgstr ""
 
-#: classes/tp-admin.php:241
+#: classes/tp-admin.php:304
 msgid "Notice dismissed successfully."
 msgstr ""
 
-#: classes/tp-admin.php:255
+#: classes/tp-admin.php:318
 msgid "Not a Valid"
 msgstr ""
 
-#: classes/tp-admin.php:263
+#: classes/tp-admin.php:326
 msgid "Empty Content."
 msgstr ""
 
@@ -1093,7 +1150,7 @@ msgstr ""
 #: includes/abilities/add-tpgb-form-block.php:1350
 #: includes/abilities/add-tpgb-form-fields.php:89
 #: includes/abilities/add-tpgb-google-map.php:844
-#: includes/abilities/add-tpgb-heading-title.php:1223
+#: includes/abilities/add-tpgb-heading-title.php:1227
 #: includes/abilities/add-tpgb-heading.php:1166
 #: includes/abilities/add-tpgb-hovercard.php:832
 #: includes/abilities/add-tpgb-icon-box.php:840
@@ -1384,6 +1441,7 @@ msgstr ""
 
 #. translators: %s: block name.
 #: includes/abilities/add-tpgb-form-fields.php:73
+#: includes/abilities/helpers.php:41
 #, php-format
 msgid "%s is not registered."
 msgstr ""
@@ -1969,20 +2027,26 @@ msgstr ""
 msgid "Typography skill guide is missing or unreadable."
 msgstr ""
 
-#: includes/abilities/helpers.php:53
+#. translators: %s: block name.
+#: includes/abilities/helpers.php:48
+#, php-format
+msgid "%s does not render from attributes alone, so it cannot be built with this ability."
+msgstr ""
+
+#: includes/abilities/helpers.php:82
 msgid "You are not allowed to edit this post."
 msgstr ""
 
-#: includes/abilities/helpers.php:364
+#: includes/abilities/helpers.php:394
 msgid "Button preset key is required."
 msgstr ""
 
-#: includes/abilities/helpers.php:367
+#: includes/abilities/helpers.php:397
 msgid "Button preset system is not available."
 msgstr ""
 
 #. translators: %s: button preset key requested by the caller.
-#: includes/abilities/helpers.php:375
+#: includes/abilities/helpers.php:405
 #, php-format
 msgid "Button preset \"%s\" was not found in the active preset set."
 msgstr ""
@@ -2026,12 +2090,12 @@ msgid "Remote returned an empty response."
 msgstr ""
 
 #. translators: %d: post ID.
-#: includes/abilities/lifecycle-filters.php:149
+#: includes/abilities/lifecycle-filters.php:147
 #, php-format
 msgid "No post exists with ID %d; cannot insert the block."
 msgstr ""
 
-#: includes/abilities/lifecycle-filters.php:195
+#: includes/abilities/lifecycle-filters.php:193
 msgid "This Nexter block requires Nexter Blocks Pro."
 msgstr ""
 
@@ -17654,6 +17718,10 @@ msgid "Profile Radius"
 msgstr ""
 
 #: assets/js/admin/blocks-social.js:1
+msgid "Social feed:"
+msgstr ""
+
+#: assets/js/admin/blocks-social.js:1
 #: classes/blocks/tp-social-feed/block.json
 msgctxt "block title"
 msgid "Social Feed"
@@ -17930,6 +17998,10 @@ msgstr ""
 
 #: assets/js/admin/blocks-social.js:1
 msgid "Show less"
+msgstr ""
+
+#: assets/js/admin/blocks-social.js:1
+msgid "Social review:"
 msgstr ""
 
 #: assets/js/admin/blocks-social.js:1

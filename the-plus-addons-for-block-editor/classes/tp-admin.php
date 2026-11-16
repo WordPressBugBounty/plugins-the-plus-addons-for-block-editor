@@ -43,6 +43,7 @@ if ( ! class_exists( 'Tpgb_Admin' ) ) {
 			// Show admin notice after 2 days.
 			if ( ! defined( 'TPGBP_VERSION' ) && ! defined( 'NEXTER_EXT_VER' ) ) {
 				add_action( 'admin_notices', array( $this, 'nexter_block_show_pro_notice' ) );
+				add_action( 'admin_notices', array( $this, 'nexter_block_bfcm_notice' ) );
 			}
 
 			if ( defined( 'NEXTER_EXT_VER' ) && version_compare( NEXTER_EXT_VER, '4.4.0', '<' ) ) {
@@ -71,6 +72,68 @@ if ( ! class_exists( 'Tpgb_Admin' ) ) {
 			if ( defined( 'RANK_MATH_VERSION' ) ) {
 				add_filter( 'rank_math/researches/toc_plugins', array( $this, 'tpgb_rank_table_of_content' ) );
 			}
+		}
+
+		/**
+		 * Whether the Black Friday notice should render for the current request.
+		 *
+		 * @since 5.0.10
+		 * @return bool
+		 */
+		private function nexter_block_bfcm_is_visible() {
+			if ( defined( 'TPGBP_VERSION' ) || ! current_user_can( 'manage_options' ) ) {
+				return false;
+			}
+
+			if ( get_option( 'nexter_block_bfcm_2026_dismissed' ) ) {
+				return false;
+			}
+
+			$now   = current_time( 'timestamp' ); // phpcs:ignore WordPress.DateTime.CurrentTimeTimestamp.Requested
+			$start = strtotime( '2026-11-13 00:00:00' );
+			$end   = strtotime( '2026-12-05 23:59:59' );
+
+			return ( $now >= $start && $now <= $end );
+		}
+
+		/**
+		 * Black Friday Sale Notice
+		 *
+		 * @since 5.0.10
+		 */
+		/**
+		 * Black Friday Sale Notice
+		 *
+		 * @since 5.0.10
+		 */
+		public function nexter_block_bfcm_notice() {
+
+			if ( ! $this->nexter_block_bfcm_is_visible() ) {
+				return;
+			}
+
+			$bullets = array(
+				__( 'AI Content & Image Generation', 'the-plus-addons-for-block-editor' ),
+				__( '100+ AI Abilities (MCP)', 'the-plus-addons-for-block-editor' ),
+				__( '120+ Gutenberg Blocks', 'the-plus-addons-for-block-editor' ),
+				__( '27 WooCommerce Blocks', 'the-plus-addons-for-block-editor' ),
+			);
+
+			echo '<div class="notice notice-info is-dismissible nxt-notice-wrap" data-notice-id="' . esc_attr( 'nexter_block_bfcm_2026' ) . '" style="border:1px solid #DCDCDE;border-left:6px solid #E1251B;padding:0;margin:15px 0;background:#fff;">';
+			echo '<div class="nexter-license-activate" style="display:flex;align-items:center;gap:38px;padding:20px 48px 20px 38px;">';
+			echo '<div class="nexter-license-icon" style="display:flex;"><img src="' . esc_url( TPGB_URL . 'assets/images/nxt-bfsale.png' ) . '" alt="' . esc_attr__( 'Black Friday', 'the-plus-addons-for-block-editor' ) . '" style="width:136px;height:136px;"></div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Built from escaped strings above.
+			echo '<div class="nexter-license-content">';
+			echo '<h2 style="    margin: 0 0 10px;padding: 0;font-size: 16px;font-weight: 600;line-height: 1.4;color: #1d2327;">' . esc_html__( 'Black Friday Sale: Build WordPress Pages With AI, Get Nexter Blocks Pro at Up to 40% OFF', 'the-plus-addons-for-block-editor' ) . '</h2>';
+			echo '<p style="margin: 0 0 8px;padding: 0;font-size: 13px;color: #50575e;">' . esc_html__( 'Our biggest sale of the year is live. Generate content and images with AI, or build full pages from one prompt, using 120+ Gutenberg blocks.', 'the-plus-addons-for-block-editor' ) . '</p>';
+			echo '<ul style="display: flex;flex-wrap: wrap;gap: 4px 20px;margin: 0 0 14px;padding: 0;list-style: none;">';
+			foreach ( $bullets as $bullet ) {
+				echo '<li style="position: relative;margin: 0;font-size: 13px;color: #1d2327;">&bull;&nbsp;' . esc_html( $bullet ) . '</li>';
+			}
+			echo '</ul>';
+			echo '<a href="' . esc_url( 'https://nexterwp.com/pricing/?utm_source=wpbackend&utm_medium=admin&utm_campaign=blackfriday2026' ) . '" target="_blank" rel="noopener noreferrer" class="nxt-nobtn-primary" style="display: inline-block;padding: 8px 26px;border-radius: 4px;background-color: #E1251B !important;color: #fff;font-size: 13px;font-weight: 500;text-decoration: none;">' . esc_html__( 'Get Offer', 'the-plus-addons-for-block-editor' ) . '</a>';
+			echo '</div>';
+			echo '</div>';
+			echo '</div>';
 		}
 
 		/**

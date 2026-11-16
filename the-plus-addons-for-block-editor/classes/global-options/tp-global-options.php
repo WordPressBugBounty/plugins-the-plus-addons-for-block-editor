@@ -2015,6 +2015,28 @@ class Tpgb_Blocks_Global_Options {
 		);
 	}
 
+	/**
+	 * Substitute the plugin-URL token a few block.json defaults carry (Site Logo, Nav Builder, etc.),
+	 * so the literal `{{TPGB_ASSETS_URL}}` / `TPGB_ASSETS_URL/` never reaches the front end as a broken URL.
+	 *
+	 * @param mixed $data Decoded block.json (or any nested array of strings).
+	 * @return mixed Same structure with the token replaced by TPGB_ASSETS_URL.
+	 */
+	public static function resolve_asset_tokens( $data ) {
+		if ( ! is_array( $data ) || ! defined( 'TPGB_ASSETS_URL' ) ) {
+			return $data;
+		}
+		array_walk_recursive(
+			$data,
+			function ( &$value ) {
+				if ( is_string( $value ) && false !== strpos( $value, 'TPGB_ASSETS_URL' ) ) {
+					$value = str_replace( array( '{{TPGB_ASSETS_URL}}', 'TPGB_ASSETS_URL/' ), TPGB_ASSETS_URL, $value );
+				}
+			}
+		);
+		return $data;
+	}
+
 	/** // phpcs:ignore Squiz.Commenting.FunctionComment, Generic.Commenting.DocComment.ShortNotCapital,Generic.Commenting.DocComment.LongNotCapital,Generic.Commenting.DocComment.MissingShort
 	 * Merge Attributes Options Block JSON
 	 *
@@ -2030,6 +2052,7 @@ class Tpgb_Blocks_Global_Options {
 		if ( is_string( $block_data ) && file_exists( $block_data ) ) {
 			$metadata_file = ( ! str_ends_with( $block_data, 'block.json' ) ) ? trailingslashit( $block_data ) . 'block.json' : $block_data;
 			$metadata      = wp_json_file_decode( $metadata_file, array( 'associative' => true ) );
+			$metadata      = self::resolve_asset_tokens( $metadata );
 
 			// carousel options.
 			if ( ! empty( $carousel_opt ) && true === $carousel_opt ) {

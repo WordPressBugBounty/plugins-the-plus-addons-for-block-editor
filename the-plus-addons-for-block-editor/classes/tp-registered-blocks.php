@@ -3453,19 +3453,17 @@ class Tpgb_Library {
 			}
 		}
 
-		if ( wp_is_block_theme() ) {
-			if ( 'wp_template_part' === $current_post_type || 'wp_template' === $current_post_type || 'wp_block' === $current_post_type || 'page' === $current_post_type ) {
-				$css_path_url = $this->secure_path_url( TPGB_ASSET_PATH . DIRECTORY_SEPARATOR . 'plus-css-' . $post_id . '.css' );
+		if ( 'wp_template_part' === $current_post_type || 'wp_template' === $current_post_type || 'wp_block' === $current_post_type || 'page' === $current_post_type || 'post' === $current_post_type ) {
+			$css_path_url = $this->secure_path_url( TPGB_ASSET_PATH . DIRECTORY_SEPARATOR . 'plus-css-' . $post_id . '.css' );
 
-				if ( file_exists( $css_path_url ) ) {
-					wp_delete_file( $css_path_url );
-				}
+			if ( file_exists( $css_path_url ) ) {
+				wp_delete_file( $css_path_url );
+			}
 
-				// WP Super Cache.
-				if ( function_exists( 'wp_cache_clean_cache' ) ) {
-					global $file_prefix;
-					wp_cache_clean_cache( $file_prefix, true );
-				}
+			// WP Super Cache.
+			if ( function_exists( 'wp_cache_clean_cache' ) ) {
+				global $file_prefix;
+				wp_cache_clean_cache( $file_prefix, true );
 			}
 		}
 	}
@@ -3595,6 +3593,32 @@ class Tpgb_Library {
 	}
 
 	/**
+	 * Clean up a post's generated per-post CSS files when it's permanently deleted.
+	 *
+	 * Docs/PERF-FIX-PLAN.md finding #6 (lab-confirmed 2026-09-14): unlike
+	 * plus_post_save_transient() above, which only deletes stale CSS for
+	 * wp_template_part/wp_template/wp_block/page on a block theme when a post is SAVED,
+	 * nothing anywhere cleaned up a post's generated CSS when the post itself was
+	 * DELETED -- for any post type, on any theme. Deliberately unconditional (all post
+	 * types, both themes) and deliberately separate from plus_post_save_transient()'s
+	 * existing, more complex save-time logic: this only ever runs once, at permanent
+	 * deletion, and only removes files that are otherwise guaranteed orphaned (the post
+	 * they were generated for no longer exists), so it carries none of that function's
+	 * "which theme / which post type is this cache-bust safe for" complexity.
+	 *
+	 * @since 10.0.1
+	 * @param int $post_id The post being permanently deleted.
+	 */
+	public function plus_delete_post_css_cache( $post_id ) {
+		foreach ( array( 'plus-css-', 'plus-preview-' ) as $prefix ) {
+			$css_path_url = $this->secure_path_url( TPGB_ASSET_PATH . DIRECTORY_SEPARATOR . $prefix . $post_id . '.css' );
+			if ( file_exists( $css_path_url ) ) {
+				wp_delete_file( $css_path_url );
+			}
+		}
+	}
+
+	/**
 	 * Constructor
 	 */
 	public function __construct() {
@@ -3606,6 +3630,7 @@ class Tpgb_Library {
 		add_action( 'wp_footer', array( $this, 'generate_scripts_frontend' ) ); // wp_print_footer_scripts.
 
 		add_action( 'save_post', array( $this, 'plus_post_save_transient' ), 10, 3 );
+		add_action( 'delete_post', array( $this, 'plus_delete_post_css_cache' ) );
 		if ( ! is_admin() ) {
 			add_action( 'wp', array( $this, 'init_post_request_data' ) );
 		}

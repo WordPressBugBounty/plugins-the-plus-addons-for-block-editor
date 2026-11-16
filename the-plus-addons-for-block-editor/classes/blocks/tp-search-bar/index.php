@@ -344,7 +344,7 @@ function tpgb_tp_search_bar_render_callback( $attr, $content ) { // phpcs:ignore
 	// "No dead ends" fallback (issue #90 slice 2) -- admin-configurable per block, default on.
 	$dataattr['noResultsFallback']      = ! isset( $attr['noResultsFallback'] ) || ! empty( $attr['noResultsFallback'] );
 	$dataattr['noResultsFallbackCount'] = ! empty( $attr['noResultsFallbackCount'] ) ? (int) $attr['noResultsFallbackCount'] : 3;
-	$dataattr                        = htmlspecialchars( wp_json_encode( $dataattr ), ENT_QUOTES, 'UTF-8' );
+	$dataattr                           = htmlspecialchars( wp_json_encode( $dataattr ), ENT_QUOTES, 'UTF-8' );
 
 	if ( ! empty( $result_style ) && 'custom' === $result_style && isset( $attr['blockTemplate'] ) && ! empty( $attr['blockTemplate'] ) ) {
 		Tpgb_Library()->plus_do_block( $attr['blockTemplate'] );
@@ -494,15 +494,16 @@ function tpgb_search_bar() {
 
 	if ( method_exists( 'Tpgb_Blocks_Global_Options', 'merge_options_json' ) ) {
 		$block_data = Tpgb_Blocks_Global_Options::merge_options_json( __DIR__, 'tpgb_tp_search_bar_render_callback' );
-	/*
-	 * B12-1: register_block_type() reads the snake_case 'api_version'; block.json
-	 * declares camelCase 'apiVersion', which only register_block_type_from_metadata()
-	 * maps. Scoped to tp-search-bar deliberately - do NOT move this into
-	 * merge_options_json() without a full editor regression pass on all 180 blocks.
-	 */
-	if ( isset( $block_data['apiVersion'] ) ) {
-		$block_data['api_version'] = (int) $block_data['apiVersion'];
-	}
+
+		/*
+		* B12-1: register_block_type() reads the snake_case 'api_version'; block.json
+		* declares camelCase 'apiVersion', which only register_block_type_from_metadata()
+		* maps. Scoped to tp-search-bar deliberately - do NOT move this into
+		* merge_options_json() without a full editor regression pass on all 180 blocks.
+		*/
+		if ( isset( $block_data['apiVersion'] ) ) {
+			$block_data['api_version'] = (int) $block_data['apiVersion'];
+		}
 
 		register_block_type( $block_data['name'], $block_data );
 	}
@@ -549,7 +550,7 @@ function tpgb_search( $on_load_attr = array() ) {
 	$search_data = array();
 	if ( ! empty( $on_load_attr ) ) { // phpcs:ignore Generic.CodeAnalysis.EmptyStatement.DetectedIF, Generic.CodeAnalysis.EmptyStatement.DetectedIf
 		// $search_data = $new_post['searchData']; // phpcs:ignore Squiz.PHP.CommentedOutCode.Found
-	} else{
+	} else {
 		// AJAX request (Nexter-Blocks #123, design item 1): accept either a live
 		// 'tpgb-searchbar' nonce (unchanged) or the long-TTL `tpgb_action_sig` -- the same
 		// generic read-only capability tpgb_get_template_content() accepts -- so a page served
@@ -822,11 +823,11 @@ function tpgb_search( $on_load_attr = array() ) {
 						$acf_scan_limit
 					);
 				}
-				$acf_post    = $wpdb->get_results( $acf_prepare ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery,WordPress.DB.DirectDatabaseQuery.NoCaching
-				$get_data    = $acf_field_obj['key'];
+				$acf_post = $wpdb->get_results( $acf_prepare ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Query is built with $wpdb->prepare() above.
+				$get_data = $acf_field_obj['key'];
 				foreach ( $acf_post as $key => $one ) {
-					$post_id  = ! empty( $one->ID ) ? $one->ID : '';
-					$ac_fone  = get_field( $get_data, $post_id );
+					$post_id = ! empty( $one->ID ) ? $one->ID : '';
+					$ac_fone = get_field( $get_data, $post_id );
 					if ( ! empty( $ac_fone ) ) {
 						$acf_array = explode( '|', $ac_fone );
 						foreach ( $acf_array as $two ) {
@@ -860,8 +861,17 @@ function tpgb_search( $on_load_attr = array() ) {
 
 			if ( ! empty( $tmp_post_id ) ) {
 				$query_args['post__in'] = $tmp_post_id;
+				// `orderby => relevance` (set above) is a no-op without a native `s` query var:
+				// WP_Query's relevance scoring is computed FROM the `s` search term, and this
+				// branch queries by pre-resolved post__in IDs instead. Left as `relevance`, the
+				// title/excerpt/content/name/category/tag priority already encoded in the ORDER
+				// $tmp_post_id was assembled in (title matches pushed on before content matches,
+				// see $all_data above) was being silently discarded in favor of WP_Query's
+				// fallback ordering. `post__in` tells WP_Query to preserve that exact order.
+				$query_args['orderby'] = 'post__in';
 			} else {
 				$query_args['post__in'] = array( 0 );
+				$query_args['orderby']  = 'post__in';
 			}
 		} else {
 			$query_args['s'] = $sql_content;
@@ -1112,7 +1122,7 @@ function tpgb_search( $on_load_attr = array() ) {
 						$total_find
 					)
 				);
-			$search_reus_error     .= '</div>';
+			$search_reus_error .= '</div>';
 
 			$response['posts'][ $ci ] = $search_reus_error;
 		}

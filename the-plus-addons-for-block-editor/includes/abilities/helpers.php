@@ -23,6 +23,35 @@ function tpgb_mcp_has_registered_block( string $block_name ): bool {
 }
 
 /**
+ * Guard for abilities that build a block from attributes only (AB-2).
+ *
+ * A block whose markup is a function of its attributes is a dynamic block, i.e. it has
+ * a PHP render_callback and does not rely on saved innerHTML. Abilities that write
+ * attribute-only block comments must refuse any other block, because it would render blank.
+ *
+ * @param string $block_name Fully-qualified block name (e.g. "tpgb/tp-tabs-tours").
+ * @return true|WP_Error True when the block renders from attributes, WP_Error otherwise.
+ */
+function tpgb_mcp_guard_content_driven( string $block_name ) {
+	$type = WP_Block_Type_Registry::get_instance()->get_registered( $block_name );
+	if ( ! $type instanceof WP_Block_Type ) {
+		return new WP_Error(
+			'block_missing',
+			/* translators: %s: block name. */
+			sprintf( __( '%s is not registered.', 'the-plus-addons-for-block-editor' ), $block_name )
+		);
+	}
+	if ( ! is_callable( $type->render_callback ) ) {
+		return new WP_Error(
+			'block_not_content_driven',
+			/* translators: %s: block name. */
+			sprintf( __( '%s does not render from attributes alone, so it cannot be built with this ability.', 'the-plus-addons-for-block-editor' ), $block_name )
+		);
+	}
+	return true;
+}
+
+/**
  * Parse and return the blocks of a post by ID.
  *
  * @param int $post_id Target post ID.
@@ -55,7 +84,8 @@ function tpgb_mcp_save_blocks( int $post_id, array $blocks ) {
 	$result = wp_update_post(
 		array(
 			'ID'           => $post_id,
-			'post_content' => serialize_blocks( $blocks ),
+			// wp_update_post() unslashes its input; slash so JSON escapes such as \u0022 survive.
+			'post_content' => wp_slash( serialize_blocks( $blocks ) ),
 		),
 		true
 	);

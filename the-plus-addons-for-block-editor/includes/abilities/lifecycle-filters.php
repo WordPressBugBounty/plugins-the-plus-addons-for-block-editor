@@ -84,9 +84,7 @@ if ( ! function_exists( 'tpgb_register_ability_lifecycle' ) ) {
 		$is_read = static fn( $n ) => is_string( $n ) && (
 			str_starts_with( $n, 'nexter-blocks/get-' )
 			|| str_starts_with( $n, 'nexter-blocks-pro/get-' )
-			|| 'nexter-blocks/verify-page' === $n
-			|| 'nexter-blocks/inspect-page' === $n
-		);
+		); // verify-page / inspect-page read live post content, so they are never cached.
 		$short = static fn( $n ) => substr( $n, strlen( 'nexter-blocks/add-tpgb-' ) );
 		$ckey  = static fn( $n, $i ) => 'tpgb_ab_' . md5( $n . '|' . wp_json_encode( $i ) );
 		$ttl   = static fn( $n ) => (int) apply_filters( 'tpgb_ability_cache_ttl', 15 * MINUTE_IN_SECONDS, $n );

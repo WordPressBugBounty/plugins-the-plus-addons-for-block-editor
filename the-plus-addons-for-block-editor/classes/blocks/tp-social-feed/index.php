@@ -233,10 +233,10 @@ function tpgb_tp_social_feed_render_callback( $attributes, $content ) { // phpcs
 			}
 			$social_feed .= '</div>';
 		} else {
-			$social_feed .= '<div class="error-handal">' . esc_html__( 'All Social Feed', 'the-plus-addons-for-block-editor' ) . '</div>';
+			$social_feed .= '<div class="error-handal">' . esc_html__( 'No social feed posts to display yet. Add a feed source and connect an account in the block settings.', 'the-plus-addons-for-block-editor' ) . '</div>';
 		}
 	} else {
-		$social_feed .= '<div class="error-handal">' . esc_html__( 'All Social Feed', 'the-plus-addons-for-block-editor' ) . '</div>';
+		$social_feed .= '<div class="error-handal">' . esc_html__( 'No social feed posts to display yet. Add a feed source and connect an account in the block settings.', 'the-plus-addons-for-block-editor' ) . '</div>';
 	}
 
 	$social_feed .= '</div>';
@@ -379,10 +379,10 @@ function tpgb_FacebookFeed( $social, $attr ) { // phpcs:ignore WordPress.NamingC
 	} else {
 		$msg = '';
 		if ( empty( $fb_ac_t ) ) {
-			$msg .= 'Empty Access Token </br>';
+			$msg .= esc_html__( 'Add a Facebook access token in the block settings to display this feed.', 'the-plus-addons-for-block-editor' ) . ' ';
 		}
 		if ( 'page' === $fb_p_type && empty( $fb_pageid ) ) {
-			$msg .= 'Empty Page ID';
+			$msg .= esc_html__( 'Add a Facebook Page ID in the block settings to display this feed.', 'the-plus-addons-for-block-editor' );
 		}
 		$error_data['error']['message'] = $msg;
 		$fb_arr[]                       = tpgb_SF_Error_handler( $error_data, $fb_key, $fbselect_feed, $fb_icon );
@@ -398,7 +398,7 @@ function tpgb_FacebookFeed( $social, $attr ) { // phpcs:ignore WordPress.NamingC
  * @param bool  $ssl The ssl.
  * @return mixed The result.
  */
-function tpgb_api_call( $api, $ssl = true ) {
+function tpgb_api_call( $api, $ssl = true ) { // phpcs:ignore WordPress.NamingConventions.ValidFunctionName.MethodNameInvalid,WordPress.NamingConventions.ValidFunctionName.FunctionNameInvalid
 	$final = array();
 
 	$args = array(
@@ -537,7 +537,7 @@ function tpgb_SF_Error_handler( $error_data, $rkey = '', $select_feed = '', $ico
 		'socialIcon'  => $icon,
 		'CreatedTime' => "<b>{$select_feed}</b>",
 		'Description' => ! empty( $error['message'] ) ? $error['message'] : __( 'Something Wrong', 'the-plus-addons-for-block-editor' ),
-		'UserName'    => ! empty( $error['HTTP_CODE'] ) ? 'Error Code : ' . $error['HTTP_CODE'] : 400,
+		'UserName'    => ! empty( $error['HTTP_CODE'] ) ? 'Error Code : ' . $error['HTTP_CODE'] : '',
 		'UserImage'   => TPGB_ASSETS_URL . 'assets/images/tpgb-placeholder.jpg',
 		'selectType'  => $select_feed,
 		'RKey'        => "tp-repeater-item-$rkey",

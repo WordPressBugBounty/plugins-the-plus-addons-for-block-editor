@@ -106,7 +106,7 @@ class nxt_Wdk_Widget_Api {
 		}
 
 		if ( ! $type ) {
-			$this->wdkit_error_msg( __( 'Something went wrong.', 'the-plus-addons-for-block-editor' ) );
+			wp_send_json_error( array( 'content' => __( 'Something went wrong.', 'the-plus-addons-for-block-editor' ) ) );
 		}
 
 		$response = array();
@@ -167,7 +167,8 @@ class nxt_Wdk_Widget_Api {
 			);
 
 		}
-			$error_message = printf( 'Server error: %d', esc_html( $status_code ) );
+			// sprintf, not printf: printf() writes the text straight into the AJAX response and returns its length (an int), prefixing the JSON body with "Server error: NNN".
+			$error_message = sprintf( 'Server error: %d', $status_code );
 
 		if ( isset( $error_data->message ) ) {
 			$error_message .= ' (' . $error_data->message . ')';
@@ -349,6 +350,17 @@ class nxt_Wdk_Widget_Api {
 			'w_unique' => isset( $_POST['w_unique'] ) ? sanitize_text_field( wp_unslash( $_POST['w_unique'] ) ) : '', // phpcs:ignore WordPress.Security.NonceVerification.Missing
 			'p_type'   => isset( $_POST['p_type'] ) ? sanitize_text_field( wp_unslash( $_POST['p_type'] ) ) : '', // phpcs:ignore WordPress.Security.NonceVerification.Missing
 		);
+
+		// w_name / w_unique are joined into a file path (read + rewritten) below: a path separator walked out of the widget folder. Real names/ids never contain one.
+		foreach ( array( $array_data['w_name'], $array_data['w_unique'] ) as $path_part ) {
+			if ( '' === $path_part || preg_match( '#[/\\\\\0]#', $path_part ) ) {
+				return array(
+					'message'     => esc_html__( 'Invalid widget.', 'the-plus-addons-for-block-editor' ),
+					'description' => esc_html__( 'Invalid widget.', 'the-plus-addons-for-block-editor' ),
+					'success'     => false,
+				);
+			}
+		}
 
 		if ( defined( 'WDKIT_VERSION' ) && defined( 'WDKIT_BUILDER_PATH' ) ) {
 			$downlod_path = WDKIT_BUILDER_PATH . '/gutenberg/';

@@ -4,7 +4,7 @@ Donate link: https://nexterwp.com/nexter-blocks/
 Tags: gutenberg blocks, page builder, site builder, block editor, wordpress blocks
 Requires at least: 5.6
 Tested up to: 7.1
-Stable tag: 5.0.9
+Stable tag: 5.0.10
 Requires PHP: 7.4
 License: GPLv3
 License URI: https://opensource.org/licenses/GPL-3.0
@@ -321,6 +321,23 @@ Nexter Blocks may connect to external services only when the related feature is 
 
 
 == Changelog ==
+
+= 5.0.10 = 16 Nov 2026
+- Improvement: Search Bar now shows a styled "no results" message and a fallback list when nothing matches.
+- Improvement: Search Bar results for ACF / custom-field searches now follow the matched order.
+- Improvement: Tabs / Tours can now open the matching tab from a URL anchor (#hash).
+- Improvement: Accordion items now include role="presentation" for better screen-reader output.
+- Improvement: Social Feed error and label text is now translatable.
+- Improvement: Page CSS cache is now cleared when a page or post is saved, on both block and classic themes.
+- Improvement: Smaller RTL stylesheet transitions, matching the LTR styles for smoother rendering.
+- Fix: Per-post CSS files are now deleted when a post is deleted, so they no longer pile up in uploads.
+- Fix: Default image URLs in block settings that showed as broken because of an unresolved asset path.
+- Fix: Typography control in the editor could throw a JavaScript error when no value was set.
+- Fix: Social Feed / Reviews showed an incorrect username fallback when the name was missing.
+- Fix: Template/widget API request could end in a PHP fatal error instead of returning a proper error message.
+- Security: Widget API now validates widget name and ID and rejects empty or path-style values.
+- Fix: AI / MCP abilities no longer break escaped characters (backslashes, JSON) when saving block content, and page inspection results are no longer served from cache.
+
 = 5.0.9 = 28 Oct 2026
 - Added : Cookie Consent : New GDPR/CCPA cookie banner block with consent categories, a preferences modal, and a privacy policy link — renders through Nexter Extension's consent engine.
 - Fixed : Theme Builder : Theme Builder menu item now opens the Theme Builder screen correctly.

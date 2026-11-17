@@ -4,7 +4,7 @@ Donate link: https://nexterwp.com/nexter-blocks/
 Tags: gutenberg blocks, page builder, site builder, block editor, wordpress blocks
 Requires at least: 5.6
 Tested up to: 7.1
-Stable tag: 5.0.10
+Stable tag: 5.0.11
 Requires PHP: 7.4
 License: GPLv3
 License URI: https://opensource.org/licenses/GPL-3.0
@@ -322,6 +322,9 @@ Nexter Blocks may connect to external services only when the related feature is 
 
 == Changelog ==
 
+= 5.0.11 = 17 Nov 2026
+- Security: Restricted button-preset create/update/delete abilities to administrators and sanitized preset values written to the generated CSS.
+
 = 5.0.10 = 16 Nov 2026
 - Improvement: Search Bar now shows a styled "no results" message and a fallback list when nothing matches.
 - Improvement: Search Bar results for ACF / custom-field searches now follow the matched order.
@@ -410,48 +413,5 @@ Nexter Blocks may connect to external services only when the related feature is 
 
 = 5.0.0 = 13 July 2026
 – Fixed an authenticated (Subscriber+) path traversal vulnerability in the cache-clear handler that could delete arbitrary CSS/JS files.
-
-= 4.7.17 = 08 July 2026
-– Added : Dashboard : Block Settings Render Via Php
-– Fix : Minor Bugs and Improvements.
-
-= 4.7.16 = 29 June 2026
-- Fix : Minor Bugs and Improvements.
-
-= 4.7.15 = 25 June 2026
-- Fix : hard-coded and non-translatable strings issue.
-- Fix : Minor Bugs and Improvements.
-
-= 4.7.14 = 23 June 2026
-- Add : Pricing Table : Button Width Option Added.
-- Add : Social Icons : Global Border Option Added.
-- Add : Icon : Box Shadow Option Added.
-- Add : Number Counter : Background Color Option Added.
-- Add : Number Counter : Height Option Added.
-- Fix : Navigation Menu : Submenu Padding Issue Solved.
-- Fix : Infobox : Text Padding Issue Solved.
-- Fix : Global Typography : Responsive Styling Issue Solved.
-- Fix : Contact Form : Global Button Styling Issue Solved.
-- Fix : Blog Listing : Button Styling Issue Solved.
-- Fix : Switcher : Icon Display Issue Solved.
-- Fix : Post Listing : Global Button Styling Issue Solved.
-- Fix : Number Counter : Responsive Line Height Issue Solved.
-- Fix : Image Block : Large Screen Visibility Issue Solved.
-- Fix : Minor Bugs and Improvements.
-
-= 4.7.13 = 16 June 2026
-- Improve : Dashboard : Converted dashboard modules to a component-based structure for improved maintainability and scalability.
-- Fix : Video : 153 error on editor side Issue Solved.
-- Fix : Minor Bugs and Improvements.
-
-= 4.7.12 = 08 June 2026
-- Fix : Minor Bugs and Improvements.
-
-= 4.7.11 = 08 June 2026
-- Dashboard : AI Integration : Google Gemini Key Verification Issue Solved.
-
-= 4.7.10 = 21 May 2026
-- Compatibility : Added compatibility with WordPress v7.0
-- Fix : Minor Bugs and Improvements.
 
 == Upgrade Notice ==

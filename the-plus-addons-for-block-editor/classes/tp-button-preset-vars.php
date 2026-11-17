@@ -584,6 +584,53 @@ if ( ! class_exists( 'Tpgb_Button_Preset_Vars' ) ) {
 		}
 
 		/**
+		 * Make a value safe to place inside a single CSS declaration.
+		 *
+		 * `sanitize_text_field()` does not strip `{ } ; < > \` so a stored value
+		 * could close the declaration / `:root {}` block and inject arbitrary
+		 * rules. Returns '' (declaration skipped) when the value is unsafe.
+		 *
+		 * @param mixed $value Raw value.
+		 * @return string Safe value or ''.
+		 */
+		private static function safe_css_value( $value ) {
+			if ( is_array( $value ) || is_object( $value ) ) {
+				return '';
+			}
+			$value = trim( (string) $value );
+			if ( '' === $value ) {
+				return '';
+			}
+			// Structural / escape characters that can leave the declaration.
+			if ( preg_match( '/[{};<>\\\\@\x00-\x08\x0B\x0C\x0E-\x1F]|\/\*|\*\/|\r|\n/', $value ) ) {
+				return '';
+			}
+			// Network / script-capable CSS functions are never needed for presets.
+			if ( preg_match( '/(?:url|image-set|expression|element|src)\s*\(|javascript\s*:|behaviou?r\s*:/i', $value ) ) {
+				return '';
+			}
+			// Unbalanced quotes would swallow the following declarations.
+			if ( ( substr_count( $value, '"' ) % 2 ) || ( substr_count( $value, "'" ) % 2 ) ) {
+				return '';
+			}
+			// Unbalanced parentheses likewise.
+			if ( substr_count( $value, '(' ) !== substr_count( $value, ')' ) ) {
+				return '';
+			}
+			return $value;
+		}
+
+		/**
+		 * Reduce a custom-property name fragment to [A-Za-z0-9_-].
+		 *
+		 * @param mixed $ident Raw fragment.
+		 * @return string
+		 */
+		private static function safe_css_ident( $ident ) {
+			return preg_replace( '/[^A-Za-z0-9_-]/', '', (string) $ident );
+		}
+
+		/**
 		 * Public: build the :root {} stylesheet from a presets map.
 		 *
 		 * @param array $presets Map of preset key => button attributes.
@@ -617,7 +664,13 @@ if ( ! class_exists( 'Tpgb_Button_Preset_Vars' ) ) {
 					$by_device = self::build_attr_vars( $attr_key, $preset[ $attr_key ] );
 					foreach ( array( 'md', 'sm', 'xs' ) as $d ) {
 						foreach ( (array) $by_device[ $d ] as $k => $v ) {
-							$bucket[ $d ][] = '  --tpgb-' . $ns . '-' . $k . ': ' . $v . ';';
+							$safe_ns = self::safe_css_ident( $ns );
+							$safe_k  = self::safe_css_ident( $k );
+							$safe_v  = self::safe_css_value( $v );
+							if ( '' === $safe_ns || '' === $safe_k || '' === $safe_v ) {
+								continue;
+							}
+							$bucket[ $d ][] = '  --tpgb-' . $safe_ns . '-' . $safe_k . ': ' . $safe_v . ';';
 						}
 					}
 				}

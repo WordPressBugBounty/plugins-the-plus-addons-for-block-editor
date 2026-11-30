@@ -159,7 +159,8 @@ class Tpgb_MCP_Abilities {
 			require_once $pro_helpers;
 		}
 
-		foreach ( array( 'get-performance-skill', 'get-typography-skill', 'get-image-to-page-skill', 'get-doc-creator-skill', 'get-woocommerce-skill' ) as $f ) {
+		// get-typography-skill is already loaded from the free copy above (same functions and ability name); loading Pro's copy too would fatal on redeclare.
+		foreach ( array( 'get-performance-skill', 'get-image-to-page-skill', 'get-doc-creator-skill', 'get-woocommerce-skill' ) as $f ) {
 			$path = $pro . $f . '.php';
 			if ( file_exists( $path ) ) {
 				require_once $path;

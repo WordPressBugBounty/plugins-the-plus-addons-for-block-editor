@@ -230,7 +230,7 @@ function tpgb_tp_post_listing_render_callback( $attributes ) {
 			$output .= '</div>';
 
 		if ( 'pagination' === $post_lodop && 'carousel' !== $layout ) {
-			$output .= tpgb_pagination( $query->max_num_pages, '2' );
+			$output .= tpgb_pagination( tpgb_post_listing_max_pages( $query, $attributes ), '2' );
 		}
 		$output .= '</div>';
 	}
@@ -247,6 +247,7 @@ function tpgb_tp_post_listing() {
 
 	if ( method_exists( 'Tpgb_Blocks_Global_Options', 'merge_options_json' ) ) {
 		$block_data = Tpgb_Blocks_Global_Options::merge_options_json( __DIR__, 'tpgb_tp_post_listing_render_callback', true, false, true, true );
+
 		/*
 		 * B12-1: register_block_type() reads the snake_case 'api_version'; block.json
 		 * declares camelCase 'apiVersion', which only register_block_type_from_metadata()
@@ -445,6 +446,32 @@ function tpgb_post_query( $attr ) {
 	return $query_args;
 }
 
+if ( ! function_exists( 'tpgb_post_listing_max_pages' ) ) {
+	/**
+	 * Number of pagination pages for a Post Listing query.
+	 *
+	 * WordPress counts found_posts without the offset, so max_num_pages includes
+	 * the offset posts and the last page comes up empty. Remove the offset from
+	 * the total before dividing by the posts per page.
+	 *
+	 * @param WP_Query $query      The block query.
+	 * @param array    $attributes Block attributes.
+	 * @return int Number of pages.
+	 */
+	function tpgb_post_listing_max_pages( $query, $attributes ) {
+		$offset   = ! empty( $attributes['offsetPosts'] ) ? absint( $attributes['offsetPosts'] ) : 0;
+		$per_page = ! empty( $attributes['displayPosts'] ) ? absint( $attributes['displayPosts'] ) : 0;
+
+		if ( ! $offset || ! $per_page ) {
+			return (int) $query->max_num_pages;
+		}
+
+		$total = max( 0, (int) $query->found_posts - $offset );
+
+		return (int) ceil( $total / $per_page );
+	}
+}
+
 /**
  * Tpgb pagination.
  *
@@ -486,8 +513,12 @@ function tpgb_pagination( $pages = '', $range = 2 ) {
 				$paginate .= ( $paged === $i ) ? '<span class="current">' . esc_html( $i ) . '</span>' : "<a href='" . get_pagenum_link( $i ) . "' class=\"inactive\">" . esc_html( $i ) . '</a>';
 			}
 		}
-		if ( get_next_posts_link() ) {
-			$paginate .= '<div class="paginate-next">' . get_next_posts_link( 'NEXT <i class="fa fa-long-arrow-right" aria-hidden="true"></i>', 1 ) . '</div>';
+
+		// Pass the block query's page count. Without it WordPress reads the main
+		// query, which has one page on a regular page, so NEXT never showed.
+		$next_link = ( $paged < $pages ) ? get_next_posts_link( 'NEXT <i class="fa fa-long-arrow-right" aria-hidden="true"></i>', $pages ) : '';
+		if ( $next_link ) {
+			$paginate .= '<div class="paginate-next">' . $next_link . '</div>';
 		}
 
 		$paginate .= "</div>\n";

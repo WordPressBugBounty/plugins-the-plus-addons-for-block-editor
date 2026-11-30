@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv3.
 msgid ""
 msgstr ""
-"Project-Id-Version: Nexter Blocks 5.0.11\n"
+"Project-Id-Version: Nexter Blocks 5.0.12\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/the-plus-addons-for-block-editor\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-13T07:02:02+00:00\n"
+"POT-Creation-Date: 2026-11-27T10:10:50+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: the-plus-addons-for-block-editor\n"
@@ -1041,7 +1041,7 @@ msgstr ""
 #: includes/abilities/add-tpgb-draw-svg.php:557
 #: includes/abilities/add-tpgb-flipbox.php:866
 #: includes/abilities/add-tpgb-form-block.php:884
-#: includes/abilities/add-tpgb-form-fields.php:59
+#: includes/abilities/add-tpgb-form-fields.php:351
 #: includes/abilities/add-tpgb-google-map.php:584
 #: includes/abilities/add-tpgb-heading-title.php:817
 #: includes/abilities/add-tpgb-heading.php:759
@@ -1095,7 +1095,7 @@ msgstr ""
 #: includes/abilities/add-tpgb-draw-svg.php:561
 #: includes/abilities/add-tpgb-flipbox.php:870
 #: includes/abilities/add-tpgb-form-block.php:888
-#: includes/abilities/add-tpgb-form-fields.php:64
+#: includes/abilities/add-tpgb-form-fields.php:356
 #: includes/abilities/add-tpgb-google-map.php:588
 #: includes/abilities/add-tpgb-heading-title.php:821
 #: includes/abilities/add-tpgb-heading.php:764
@@ -1148,7 +1148,7 @@ msgstr ""
 #: includes/abilities/add-tpgb-draw-svg.php:815
 #: includes/abilities/add-tpgb-flipbox.php:1321
 #: includes/abilities/add-tpgb-form-block.php:1350
-#: includes/abilities/add-tpgb-form-fields.php:89
+#: includes/abilities/add-tpgb-form-fields.php:388
 #: includes/abilities/add-tpgb-google-map.php:844
 #: includes/abilities/add-tpgb-heading-title.php:1227
 #: includes/abilities/add-tpgb-heading.php:1166
@@ -1273,32 +1273,32 @@ msgstr ""
 msgid "Removes a button preset from the global preset store. Existing button blocks that referenced this preset will keep their stamped var() refs in the post HTML — those refs simply stop resolving, so the block falls back to its default values until edited."
 msgstr ""
 
-#: includes/abilities/add-tpgb-button-preset-crud.php:501
+#: includes/abilities/add-tpgb-button-preset-crud.php:513
 msgid "Preset name is required."
 msgstr ""
 
-#: includes/abilities/add-tpgb-button-preset-crud.php:505
+#: includes/abilities/add-tpgb-button-preset-crud.php:517
 msgid "Preset name must be between 2 and 60 characters."
 msgstr ""
 
-#: includes/abilities/add-tpgb-button-preset-crud.php:509
+#: includes/abilities/add-tpgb-button-preset-crud.php:521
 msgid "Preset name should not contain special characters."
 msgstr ""
 
-#: includes/abilities/add-tpgb-button-preset-crud.php:517
+#: includes/abilities/add-tpgb-button-preset-crud.php:529
 msgid "Preset name already exists."
 msgstr ""
 
-#: includes/abilities/add-tpgb-button-preset-crud.php:832
-#: includes/abilities/add-tpgb-button-preset-crud.php:904
-#: includes/abilities/add-tpgb-button-preset-crud.php:962
+#: includes/abilities/add-tpgb-button-preset-crud.php:844
+#: includes/abilities/add-tpgb-button-preset-crud.php:916
+#: includes/abilities/add-tpgb-button-preset-crud.php:974
 msgid "preset_key is required."
 msgstr ""
 
 #. translators: %s: button preset key.
-#: includes/abilities/add-tpgb-button-preset-crud.php:840
-#: includes/abilities/add-tpgb-button-preset-crud.php:913
-#: includes/abilities/add-tpgb-button-preset-crud.php:971
+#: includes/abilities/add-tpgb-button-preset-crud.php:852
+#: includes/abilities/add-tpgb-button-preset-crud.php:925
+#: includes/abilities/add-tpgb-button-preset-crud.php:983
 #: includes/abilities/add-tpgb-infobox.php:1015
 #, php-format
 msgid "Button preset \"%s\" was not found."
@@ -1440,81 +1440,81 @@ msgid "tpgb/tp-form-block is not registered."
 msgstr ""
 
 #. translators: %s: block name.
-#: includes/abilities/add-tpgb-form-fields.php:73
+#: includes/abilities/add-tpgb-form-fields.php:365
 #: includes/abilities/helpers.php:41
 #, php-format
 msgid "%s is not registered."
 msgstr ""
 
-#: includes/abilities/add-tpgb-form-fields.php:129
+#: includes/abilities/add-tpgb-form-fields.php:428
 msgid "Add Form Name Field"
 msgstr ""
 
-#: includes/abilities/add-tpgb-form-fields.php:130
+#: includes/abilities/add-tpgb-form-fields.php:429
 msgid "Adds a text input field for names inside a Nexter Form Block. Must be placed inside tpgb/tp-form-block using parent_block_id."
 msgstr ""
 
-#: includes/abilities/add-tpgb-form-fields.php:291
+#: includes/abilities/add-tpgb-form-fields.php:590
 msgid "Add Form Email Field"
 msgstr ""
 
-#: includes/abilities/add-tpgb-form-fields.php:292
+#: includes/abilities/add-tpgb-form-fields.php:591
 msgid "Adds an email input field inside a Nexter Form Block. Must be placed inside tpgb/tp-form-block using parent_block_id."
 msgstr ""
 
-#: includes/abilities/add-tpgb-form-fields.php:436
+#: includes/abilities/add-tpgb-form-fields.php:735
 msgid "Add Form Number Field"
 msgstr ""
 
-#: includes/abilities/add-tpgb-form-fields.php:437
+#: includes/abilities/add-tpgb-form-fields.php:736
 msgid "Adds a number input field inside a Nexter Form Block. Must be placed inside tpgb/tp-form-block using parent_block_id."
 msgstr ""
 
-#: includes/abilities/add-tpgb-form-fields.php:601
+#: includes/abilities/add-tpgb-form-fields.php:900
 msgid "Add Form Message Field"
 msgstr ""
 
-#: includes/abilities/add-tpgb-form-fields.php:602
+#: includes/abilities/add-tpgb-form-fields.php:901
 msgid "Adds a multi-line textarea field inside a Nexter Form Block. Must be placed inside tpgb/tp-form-block using parent_block_id."
 msgstr ""
 
-#: includes/abilities/add-tpgb-form-fields.php:718
+#: includes/abilities/add-tpgb-form-fields.php:1017
 msgid "Add Form Select Dropdown"
 msgstr ""
 
-#: includes/abilities/add-tpgb-form-fields.php:719
+#: includes/abilities/add-tpgb-form-fields.php:1018
 msgid "Adds a select dropdown field inside a Nexter Form Block with custom options. Must be placed inside tpgb/tp-form-block using parent_block_id."
 msgstr ""
 
-#: includes/abilities/add-tpgb-form-fields.php:833
+#: includes/abilities/add-tpgb-form-fields.php:1134
 msgid "Add Form Checkbox Group"
 msgstr ""
 
-#: includes/abilities/add-tpgb-form-fields.php:834
+#: includes/abilities/add-tpgb-form-fields.php:1135
 msgid "Adds a checkbox group field inside a Nexter Form Block. Must be placed inside tpgb/tp-form-block using parent_block_id."
 msgstr ""
 
-#: includes/abilities/add-tpgb-form-fields.php:969
+#: includes/abilities/add-tpgb-form-fields.php:1272
 msgid "Add Form Radio Group"
 msgstr ""
 
-#: includes/abilities/add-tpgb-form-fields.php:970
+#: includes/abilities/add-tpgb-form-fields.php:1273
 msgid "Adds a radio button group field inside a Nexter Form Block. Must be placed inside tpgb/tp-form-block using parent_block_id."
 msgstr ""
 
-#: includes/abilities/add-tpgb-form-fields.php:1098
+#: includes/abilities/add-tpgb-form-fields.php:1403
 msgid "Add Form Hidden Field"
 msgstr ""
 
-#: includes/abilities/add-tpgb-form-fields.php:1099
+#: includes/abilities/add-tpgb-form-fields.php:1404
 msgid "Adds a hidden input field inside a Nexter Form Block. Useful for passing context values with submissions. Must be placed inside tpgb/tp-form-block using parent_block_id."
 msgstr ""
 
-#: includes/abilities/add-tpgb-form-fields.php:1168
+#: includes/abilities/add-tpgb-form-fields.php:1473
 msgid "Add Form Submit Button"
 msgstr ""
 
-#: includes/abilities/add-tpgb-form-fields.php:1169
+#: includes/abilities/add-tpgb-form-fields.php:1474
 msgid "Adds the submit button inside a Nexter Form Block. Every form needs exactly one submit button. Must be placed inside tpgb/tp-form-block using parent_block_id."
 msgstr ""
 
@@ -2130,6 +2130,7 @@ msgstr ""
 
 #: includes/plus-settings-options.php:187
 #: includes/plus-settings-options.php:677
+#: dashboard/build/182.js:1
 #: dashboard/build/185.js:1
 #: dashboard/build/index.js:2
 #: dashboard/build/index.js:10
@@ -2157,6 +2158,7 @@ msgstr ""
 
 #: includes/plus-settings-options.php:334
 #: includes/plus-settings-options.php:335
+#: dashboard/build/182.js:1
 #: dashboard/build/185.js:1
 #: dashboard/build/index.js:2
 #: dashboard/build/index.js:11
@@ -5079,6 +5081,7 @@ msgstr ""
 #: assets/js/admin/blocks-advanced.js:1
 #: assets/js/admin/blocks-essential.js:1
 #: assets/js/admin/blocks.js:1
+#: dashboard/build/182.js:1
 #: dashboard/build/185.js:1
 #: dashboard/build/index.js:5
 #: dashboard/theme-builder/build/index.js:1
@@ -6656,6 +6659,7 @@ msgstr ""
 #: assets/js/admin/blocks-creative.js:1
 #: assets/js/admin/blocks-essential.js:1
 #: assets/js/admin/blocks-tabbed.js:1
+#: dashboard/build/182.js:1
 #: dashboard/build/185.js:1
 #: dashboard/build/522.js:4
 #: dashboard/build/index.js:2
@@ -9162,6 +9166,7 @@ msgstr ""
 #: assets/js/admin/blocks-essential.js:1
 #: assets/js/admin/blocks-listing.js:1
 #: assets/js/admin/blocks.js:1
+#: dashboard/build/182.js:1
 #: dashboard/build/185.js:1
 #: dashboard/theme-builder/build/index.js:1
 msgid "Grid"
@@ -10063,6 +10068,7 @@ msgstr ""
 
 #: assets/js/admin/blocks-essential.js:1
 #: assets/js/admin/blocks.js:1
+#: dashboard/build/182.js:1
 #: dashboard/build/185.js:1
 #: dashboard/build/522.js:1
 #: dashboard/build/index.js:5
@@ -10294,6 +10300,7 @@ msgstr ""
 #: assets/js/admin/blocks-essential.js:1
 #: assets/js/admin/blocks-social.js:1
 #: assets/js/admin/blocks.js:1
+#: dashboard/build/182.js:1
 #: dashboard/build/185.js:1
 #: dashboard/build/522.js:1
 #: dashboard/build/index.js:5
@@ -11030,6 +11037,7 @@ msgstr ""
 
 #: assets/js/admin/blocks-essential.js:1
 #: assets/js/admin/blocks.js:1
+#: dashboard/build/182.js:1
 #: dashboard/build/185.js:1
 #: dashboard/theme-builder/build/index.js:1
 msgid "Duplicate"
@@ -11189,6 +11197,7 @@ msgstr ""
 
 #: assets/js/admin/blocks-essential.js:1
 #: assets/js/admin/blocks.js:1
+#: dashboard/build/182.js:1
 #: dashboard/build/185.js:1
 #: dashboard/build/522.js:1
 #: dashboard/build/index.js:2
@@ -12052,6 +12061,7 @@ msgid "privacy banner"
 msgstr ""
 
 #: assets/js/admin/blocks-essential.js:1
+#: dashboard/build/182.js:1
 #: dashboard/build/185.js:1
 #: dashboard/theme-builder/build/index.js:1
 msgid "Table"
@@ -12926,6 +12936,7 @@ msgid "Custom SVG"
 msgstr ""
 
 #: assets/js/admin/blocks-essential.js:1
+#: dashboard/build/182.js:1
 #: dashboard/build/185.js:1
 #: dashboard/build/index.js:5
 #: dashboard/theme-builder/build/index.js:1
@@ -16497,7 +16508,7 @@ msgid "Create attractive roadmap or event series in a sequence"
 msgstr ""
 
 #: assets/js/admin/blocks-pro.js:1
-msgid "Upgrade to Nexter Blocks PRO to Unlock all 90+ Blocks & 1000+ Pre-Made Templates"
+msgid "Upgrade to Nexter Blocks PRO to Unlock all 90+ Blocks & 1600+ Pre-Made Templates"
 msgstr ""
 
 #: assets/js/admin/blocks-pro.js:1
@@ -16517,7 +16528,7 @@ msgstr ""
 #: assets/js/admin/blocks.js:1
 #: dashboard/build/index.js:2
 #: dashboard/build/index.js:5
-msgid "1000+ Pre-made Starter Templates"
+msgid "1600+ Pre-made Starter Templates"
 msgstr ""
 
 #: assets/js/admin/blocks-pro.js:1
@@ -17347,6 +17358,7 @@ msgid "Photo"
 msgstr ""
 
 #: assets/js/admin/blocks-social.js:1
+#: dashboard/build/182.js:1
 #: dashboard/build/185.js:1
 #: dashboard/theme-builder/build/index.js:1
 msgid "Status"
@@ -20083,45 +20095,52 @@ msgid "Search blocks"
 msgstr ""
 
 #. translators: %s: file size
+#: dashboard/build/182.js:1
 #: dashboard/build/185.js:1
 #: dashboard/theme-builder/build/index.js:1
 msgid "Failed to fetch templates."
 msgstr ""
 
+#: dashboard/build/182.js:1
 #: dashboard/build/185.js:1
-#: dashboard/build/522.js:1
 #: dashboard/theme-builder/build/index.js:1
 msgid "Activating WDesignKit"
 msgstr ""
 
+#: dashboard/build/182.js:1
 #: dashboard/build/185.js:1
 #: dashboard/theme-builder/build/index.js:1
 msgid "Installing Nexter Extension"
 msgstr ""
 
+#: dashboard/build/182.js:1
 #: dashboard/build/185.js:1
 #: dashboard/build/index.js:2
 #: dashboard/theme-builder/build/index.js:1
 msgid "Activating Nexter Extension"
 msgstr ""
 
+#: dashboard/build/182.js:1
 #: dashboard/build/185.js:1
 #: dashboard/build/522.js:1
 #: dashboard/theme-builder/build/index.js:1
 msgid "Activate WDesignKit"
 msgstr ""
 
+#: dashboard/build/182.js:1
 #: dashboard/build/185.js:1
 #: dashboard/theme-builder/build/index.js:1
 msgid "Activate Nexter Extension"
 msgstr ""
 
+#: dashboard/build/182.js:1
 #: dashboard/build/185.js:1
 #: dashboard/build/522.js:4
 #: dashboard/theme-builder/build/index.js:1
 msgid "Inactive"
 msgstr ""
 
+#: dashboard/build/182.js:1
 #: dashboard/build/185.js:1
 #: dashboard/build/522.js:1
 #: dashboard/build/index.js:5
@@ -20129,38 +20148,45 @@ msgstr ""
 msgid "Draft"
 msgstr ""
 
+#: dashboard/build/182.js:1
 #: dashboard/build/185.js:1
 #: dashboard/theme-builder/build/index.js:1
 msgid "Import templates"
 msgstr ""
 
+#: dashboard/build/182.js:1
 #: dashboard/build/185.js:1
 #: dashboard/theme-builder/build/index.js:1
 msgid "Add templates exported from this or another site."
 msgstr ""
 
+#: dashboard/build/182.js:1
 #: dashboard/build/185.js:1
 #: dashboard/theme-builder/build/index.js:1
 msgid "Templates imported"
 msgstr ""
 
+#: dashboard/build/182.js:1
 #: dashboard/build/185.js:1
 #: dashboard/build/522.js:1
 #: dashboard/theme-builder/build/index.js:1
 msgid "The file could not be imported."
 msgstr ""
 
+#: dashboard/build/182.js:1
 #: dashboard/build/185.js:1
 #: dashboard/build/522.js:1
 #: dashboard/theme-builder/build/index.js:1
 msgid "The file could not be uploaded. Check your connection and try again."
 msgstr ""
 
+#: dashboard/build/182.js:1
 #: dashboard/build/185.js:1
 #: dashboard/theme-builder/build/index.js:1
 msgid "Choose an .xml file made by Export Template."
 msgstr ""
 
+#: dashboard/build/182.js:1
 #: dashboard/build/185.js:1
 #: dashboard/build/522.js:1
 #: dashboard/build/index.js:4
@@ -20169,32 +20195,38 @@ msgstr ""
 msgid "Import"
 msgstr ""
 
+#: dashboard/build/182.js:1
 #: dashboard/build/185.js:1
 #: dashboard/build/522.js:1
 #: dashboard/theme-builder/build/index.js:1
 msgid "File"
 msgstr ""
 
+#: dashboard/build/182.js:1
 #: dashboard/build/185.js:1
 #: dashboard/theme-builder/build/index.js:1
 msgid "An .xml file from Export Template"
 msgstr ""
 
+#: dashboard/build/182.js:1
 #: dashboard/build/185.js:1
 #: dashboard/theme-builder/build/index.js:1
 msgid "Template file to import"
 msgstr ""
 
+#: dashboard/build/182.js:1
 #: dashboard/build/185.js:1
 #: dashboard/theme-builder/build/index.js:1
 msgid "Pre-designed templates"
 msgstr ""
 
+#: dashboard/build/182.js:1
 #: dashboard/build/185.js:1
 #: dashboard/theme-builder/build/index.js:1
 msgid "Ready-made headers, footers and sections from WDesignKit."
 msgstr ""
 
+#: dashboard/build/182.js:1
 #: dashboard/build/185.js:1
 #: dashboard/build/522.js:5
 #: dashboard/build/index.js:12
@@ -20202,42 +20234,52 @@ msgstr ""
 msgid "Not now"
 msgstr ""
 
+#: dashboard/build/182.js:1
 #: dashboard/build/185.js:1
+#: dashboard/build/522.js:1
+#: dashboard/build/index.js:2
 #: dashboard/build/index.js:10
 #: dashboard/theme-builder/build/index.js:1
 msgid "What you get"
 msgstr ""
 
+#: dashboard/build/182.js:1
 #: dashboard/build/185.js:1
 #: dashboard/theme-builder/build/index.js:1
 msgid "Build faster with ready-to-use templates"
 msgstr ""
 
+#: dashboard/build/182.js:1
 #: dashboard/build/185.js:1
 #: dashboard/theme-builder/build/index.js:1
 msgid "Customise them to match your brand"
 msgstr ""
 
+#: dashboard/build/182.js:1
 #: dashboard/build/185.js:1
 #: dashboard/theme-builder/build/index.js:1
 msgid "Skip repetitive design work"
 msgstr ""
 
+#: dashboard/build/182.js:1
 #: dashboard/build/185.js:1
 #: dashboard/theme-builder/build/index.js:1
 msgid "Layouts for headers, footers, pages and more"
 msgstr ""
 
+#: dashboard/build/182.js:1
 #: dashboard/build/185.js:1
 #: dashboard/theme-builder/build/index.js:1
 msgid "WDesignKit is a free plugin by the same team. It opens the library right here once it is active."
 msgstr ""
 
+#: dashboard/build/182.js:1
 #: dashboard/build/185.js:1
 #: dashboard/theme-builder/build/index.js:1
 msgid "Edit conditions"
 msgstr ""
 
+#: dashboard/build/182.js:1
 #: dashboard/build/185.js:1
 #: dashboard/build/index.js:5
 #: dashboard/build/index.js:11
@@ -20245,16 +20287,19 @@ msgstr ""
 msgid "Preview"
 msgstr ""
 
+#: dashboard/build/182.js:1
 #: dashboard/build/185.js:1
 #: dashboard/theme-builder/build/index.js:1
 msgid "Copy shortcode"
 msgstr ""
 
+#: dashboard/build/182.js:1
 #: dashboard/build/185.js:1
 #: dashboard/theme-builder/build/index.js:1
 msgid "Shortcode copied"
 msgstr ""
 
+#: dashboard/build/182.js:1
 #: dashboard/build/185.js:1
 #: dashboard/build/522.js:1
 #: dashboard/build/index.js:5
@@ -20263,6 +20308,7 @@ msgid "Export"
 msgstr ""
 
 #. translators: %s: item name
+#: dashboard/build/182.js:1
 #: dashboard/build/185.js:1
 #: dashboard/build/522.js:1
 #: dashboard/build/index.js:5
@@ -20271,6 +20317,7 @@ msgstr ""
 msgid "Edit %s"
 msgstr ""
 
+#: dashboard/build/182.js:1
 #: dashboard/build/185.js:1
 #: dashboard/build/index.js:5
 #: dashboard/theme-builder/build/index.js:1
@@ -20278,6 +20325,7 @@ msgid "(no title)"
 msgstr ""
 
 #. translators: %s: item name
+#: dashboard/build/182.js:1
 #: dashboard/build/185.js:1
 #: dashboard/build/522.js:1
 #: dashboard/theme-builder/build/index.js:1
@@ -20285,119 +20333,141 @@ msgstr ""
 msgid "More actions for %s"
 msgstr ""
 
+#: dashboard/build/182.js:1
 #: dashboard/build/185.js:1
 #: dashboard/theme-builder/build/index.js:1
 msgid "Show on site"
 msgstr ""
 
 #. translators: %s: template
+#: dashboard/build/182.js:1
 #: dashboard/build/185.js:1
 #: dashboard/theme-builder/build/index.js:1
 #, js-format
 msgid "Show %s on the site"
 msgstr ""
 
+#: dashboard/build/182.js:1
 #: dashboard/build/185.js:1
 #: dashboard/theme-builder/build/index.js:1
 msgid "What is a section?"
 msgstr ""
 
+#: dashboard/build/182.js:1
 #: dashboard/build/185.js:1
 #: dashboard/build/index.js:2
 #: dashboard/theme-builder/build/index.js:1
 msgid "All templates"
 msgstr ""
 
+#: dashboard/build/182.js:1
 #: dashboard/build/185.js:1
 #: dashboard/theme-builder/build/index.js:1
 msgid "Could not switch to the table view"
 msgstr ""
 
+#: dashboard/build/182.js:1
 #: dashboard/build/185.js:1
 #: dashboard/theme-builder/build/index.js:1
 msgid "Could not change the template"
 msgstr ""
 
+#: dashboard/build/182.js:1
 #: dashboard/build/185.js:1
 #: dashboard/theme-builder/build/index.js:1
 msgid "Template duplicated"
 msgstr ""
 
+#: dashboard/build/182.js:1
 #: dashboard/build/185.js:1
 #: dashboard/theme-builder/build/index.js:1
 msgid "The copy is a draft."
 msgstr ""
 
+#: dashboard/build/182.js:1
 #: dashboard/build/185.js:1
 #: dashboard/theme-builder/build/index.js:1
 msgid "Could not duplicate the template"
 msgstr ""
 
+#: dashboard/build/182.js:1
 #: dashboard/build/185.js:1
 #: dashboard/theme-builder/build/index.js:1
 msgid "Template deleted"
 msgstr ""
 
+#: dashboard/build/182.js:1
 #: dashboard/build/185.js:1
 #: dashboard/theme-builder/build/index.js:1
 msgid "Could not delete the template"
 msgstr ""
 
+#: dashboard/build/182.js:1
 #: dashboard/build/185.js:1
 #: dashboard/theme-builder/build/index.js:1
 msgid "Add template"
 msgstr ""
 
+#: dashboard/build/182.js:1
 #: dashboard/build/185.js:1
 #: dashboard/theme-builder/build/index.js:1
 msgid "Pre-designed"
 msgstr ""
 
+#: dashboard/build/182.js:1
 #: dashboard/build/185.js:1
 #: dashboard/theme-builder/build/index.js:1
 msgid "Template types"
 msgstr ""
 
+#: dashboard/build/182.js:1
 #: dashboard/build/185.js:1
 #: dashboard/theme-builder/build/index.js:1
 msgid "Back to dashboard"
 msgstr ""
 
+#: dashboard/build/182.js:1
 #: dashboard/build/185.js:1
 #: dashboard/build/522.js:5
 #: dashboard/theme-builder/build/index.js:1
 msgid "Upgrade to Pro"
 msgstr ""
 
+#: dashboard/build/182.js:1
 #: dashboard/build/185.js:1
 #: dashboard/theme-builder/build/index.js:1
 msgid "Activate licence"
 msgstr ""
 
 #. translators: %s: version
+#: dashboard/build/182.js:1
 #: dashboard/build/185.js:1
 #: dashboard/theme-builder/build/index.js:1
 #, js-format
 msgid "Version %s"
 msgstr ""
 
+#: dashboard/build/182.js:1
 #: dashboard/build/185.js:1
 #: dashboard/theme-builder/build/index.js:1
 msgid "System info"
 msgstr ""
 
+#: dashboard/build/182.js:1
 #: dashboard/build/185.js:1
 #: dashboard/build/index.js:3
 #: dashboard/theme-builder/build/index.js:1
 msgid "Search templates"
 msgstr ""
 
+#: dashboard/build/182.js:1
 #: dashboard/build/185.js:1
 #: dashboard/theme-builder/build/index.js:1
 msgid "Any status"
 msgstr ""
 
 #. translators: %d: count
+#: dashboard/build/182.js:1
 #: dashboard/build/185.js:1
 #: dashboard/theme-builder/build/index.js:1
 #, js-format
@@ -20406,70 +20476,83 @@ msgid_plural "%d templates"
 msgstr[0] ""
 msgstr[1] ""
 
+#: dashboard/build/182.js:1
 #: dashboard/build/185.js:1
 #: dashboard/theme-builder/build/index.js:1
 msgid "No template matches that"
 msgstr ""
 
+#: dashboard/build/182.js:1
 #: dashboard/build/185.js:1
 #: dashboard/theme-builder/build/index.js:1
 msgid "Clear filters"
 msgstr ""
 
 #. translators: %s: template type, plural
+#: dashboard/build/182.js:1
 #: dashboard/build/185.js:1
 #: dashboard/theme-builder/build/index.js:1
 #, js-format
 msgid "No %s yet"
 msgstr ""
 
+#: dashboard/build/182.js:1
 #: dashboard/build/185.js:1
 #: dashboard/theme-builder/build/index.js:1
 msgid "Start from a design"
 msgstr ""
 
+#: dashboard/build/182.js:1
 #: dashboard/build/185.js:1
 #: dashboard/theme-builder/build/index.js:1
 msgid "Build your first template"
 msgstr ""
 
+#: dashboard/build/182.js:1
 #: dashboard/build/185.js:1
 #: dashboard/theme-builder/build/index.js:1
 msgid "Pick what to design. Each template can show everywhere or only where its conditions match."
 msgstr ""
 
+#: dashboard/build/182.js:1
 #: dashboard/build/185.js:1
 #: dashboard/theme-builder/build/index.js:1
 msgid "Theme Builder needs Nexter Extension"
 msgstr ""
 
+#: dashboard/build/182.js:1
 #: dashboard/build/185.js:1
 #: dashboard/theme-builder/build/index.js:1
 msgid "Install the free Nexter Extension plugin to build headers, footers, archive and single templates."
 msgstr ""
 
+#: dashboard/build/182.js:1
 #: dashboard/build/185.js:1
 #: dashboard/build/522.js:1
 #: dashboard/theme-builder/build/index.js:1
 msgid "Install Nexter Extension"
 msgstr ""
 
+#: dashboard/build/182.js:1
 #: dashboard/build/185.js:1
 #: dashboard/theme-builder/build/index.js:1
 msgid "A reusable block of content you design once and place anywhere."
 msgstr ""
 
+#: dashboard/build/182.js:1
 #: dashboard/build/185.js:1
 #: dashboard/theme-builder/build/index.js:1
 msgid "Use sections for things that repeat across pages - a banner, a promo strip, a call to action. Design it once, then show it with conditions, a hook, or its shortcode. Change it in one place and every page follows."
 msgstr ""
 
+#: dashboard/build/182.js:1
 #: dashboard/build/185.js:1
 #: dashboard/theme-builder/build/index.js:1
 msgid "Add a section"
 msgstr ""
 
 #. translators: %s: item name
+#: dashboard/build/182.js:1
 #: dashboard/build/185.js:1
 #: dashboard/build/index.js:5
 #: dashboard/theme-builder/build/index.js:1
@@ -20477,6 +20560,7 @@ msgstr ""
 msgid "Delete “%s”?"
 msgstr ""
 
+#: dashboard/build/182.js:1
 #: dashboard/build/185.js:1
 #: dashboard/theme-builder/build/index.js:1
 msgid "This removes the template for good and it stops showing on the site right away. Export it first if you may need it again."
@@ -20506,8 +20590,19 @@ msgid "Nexter Extension"
 msgstr ""
 
 #: dashboard/build/522.js:1
-#: dashboard/build/index.js:11
-msgid "Installing WDesignKit"
+msgid "Add functionalities instantly without writing code from scratch"
+msgstr ""
+
+#: dashboard/build/522.js:1
+msgid "Fully editable to match your needs"
+msgstr ""
+
+#: dashboard/build/522.js:1
+msgid "Save time with ready-to-use snippets"
+msgstr ""
+
+#: dashboard/build/522.js:1
+msgid "Explore multiple use cases and conditions"
 msgstr ""
 
 #: dashboard/build/522.js:1
@@ -20527,23 +20622,33 @@ msgid "Not at all! All WDesignKit snippets are 100% free for Nexter users. You c
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/build/index.js:2
+msgid "Activating WDesignKit…"
+msgstr ""
+
+#: dashboard/build/522.js:1
+#: dashboard/build/index.js:2
+#: dashboard/build/index.js:4
+#: dashboard/build/index.js:5
+msgid "Installing WDesignKit…"
+msgstr ""
+
+#: dashboard/build/522.js:1
+msgid "Could not install WDesignKit. Please try again, or install it from Plugins → Add New."
+msgstr ""
+
+#: dashboard/build/522.js:1
 msgid "Import Pre-Made Code Snippets for Nexter Extension"
 msgstr ""
 
 #: dashboard/build/522.js:1
-msgid "Add functionalities instantly without writing code from scratch"
+msgid "A free plugin by the same team, with a library of ready-made snippets."
 msgstr ""
 
 #: dashboard/build/522.js:1
-msgid "Fully editable to match your needs"
-msgstr ""
-
-#: dashboard/build/522.js:1
-msgid "Save time with ready-to-use snippets"
-msgstr ""
-
-#: dashboard/build/522.js:1
-msgid "Explore multiple use cases and conditions"
+#: dashboard/build/index.js:2
+#: dashboard/build/index.js:10
+msgid "Learn More"
 msgstr ""
 
 #: dashboard/build/522.js:1
@@ -23867,16 +23972,6 @@ msgid "Install failed, try again"
 msgstr ""
 
 #: dashboard/build/index.js:2
-#: dashboard/build/index.js:4
-#: dashboard/build/index.js:5
-msgid "Installing WDesignKit…"
-msgstr ""
-
-#: dashboard/build/index.js:2
-msgid "Activating WDesignKit…"
-msgstr ""
-
-#: dashboard/build/index.js:2
 msgid "Installing Nexter Blocks…"
 msgstr ""
 
@@ -23990,7 +24085,11 @@ msgid "Install Now"
 msgstr ""
 
 #: dashboard/build/index.js:2
-msgid "Install Nexter Extension to Unlock this Feature."
+msgid "Install Nexter Extension to unlock this feature"
+msgstr ""
+
+#: dashboard/build/index.js:2
+msgid "A free plugin by the same team that adds this and every other Extension feature."
 msgstr ""
 
 #: dashboard/build/index.js:2
@@ -24006,7 +24105,11 @@ msgid "Modular Code"
 msgstr ""
 
 #: dashboard/build/index.js:2
-msgid "Install Nexter Blocks to Unlock this Feature."
+msgid "Install Nexter Blocks to unlock this feature"
+msgstr ""
+
+#: dashboard/build/index.js:2
+msgid "A free plugin by the same team that adds this and every other Blocks feature."
 msgstr ""
 
 #: dashboard/build/index.js:2
@@ -24176,7 +24279,7 @@ msgstr ""
 
 #: dashboard/build/index.js:2
 #: dashboard/build/index.js:10
-msgid "120+ Gutenberg blocks and 1000+ ready-made templates."
+msgid "120+ Gutenberg blocks and 1600+ ready-made templates."
 msgstr ""
 
 #: dashboard/build/index.js:2
@@ -24468,7 +24571,7 @@ msgid "Freemium"
 msgstr ""
 
 #: dashboard/build/index.js:2
-msgid "1000+ Ready-to-Import templates & sections"
+msgid "1600+ Ready-to-Import templates & sections"
 msgstr ""
 
 #: dashboard/build/index.js:2
@@ -30680,7 +30783,7 @@ msgid "Check our troubleshooting guide"
 msgstr ""
 
 #: dashboard/build/index.js:10
-msgid "Get Access to 1000+ WordPress Templates"
+msgid "Get Access to 1600+ WordPress Templates"
 msgstr ""
 
 #: dashboard/build/index.js:10
@@ -30733,10 +30836,6 @@ msgstr ""
 
 #: dashboard/build/index.js:10
 msgid "A free plugin by the same team, with creative Gutenberg blocks Nexter Blocks leaves out."
-msgstr ""
-
-#: dashboard/build/index.js:10
-msgid "Learn More"
 msgstr ""
 
 #: dashboard/build/index.js:10
@@ -30859,6 +30958,10 @@ msgstr ""
 
 #: dashboard/build/index.js:11
 msgid "Enabling Website Templates"
+msgstr ""
+
+#: dashboard/build/index.js:11
+msgid "Installing WDesignKit"
 msgstr ""
 
 #: dashboard/build/index.js:11

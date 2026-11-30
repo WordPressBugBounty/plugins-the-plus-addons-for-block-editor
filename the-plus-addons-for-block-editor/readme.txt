@@ -4,7 +4,7 @@ Donate link: https://nexterwp.com/nexter-blocks/
 Tags: gutenberg blocks, page builder, site builder, block editor, wordpress blocks
 Requires at least: 5.6
 Tested up to: 7.1
-Stable tag: 5.0.11
+Stable tag: 5.0.12
 Requires PHP: 7.4
 License: GPLv3
 License URI: https://opensource.org/licenses/GPL-3.0
@@ -321,6 +321,19 @@ Nexter Blocks may connect to external services only when the related feature is 
 
 
 == Changelog ==
+
+### View Complete Changelog at [changelog.nexterwp.com](https://roadmap.nexterwp.com/en/changelogs)
+
+= 5.0.12 = 30 Nov 2026
+- Fix : Form : Fields inserted through AI abilities (MCP) now render on the frontend and validate in the editor.
+- Fix : Tabs & Tours : A link to a tab's Unique ID (for example #testing3) now opens that tab, and the URL hash stays in sync with the open tab.
+- Fix : AI Abilities : Fixed a possible fatal error when Free and Pro both load the typography skill.
+- Improvement : AI Abilities : Added a Process Steps ability and a WooCommerce skill.
+- Improvement : AI Abilities : Updated the image-to-page, performance and typography skill guidance.
+- Improvement : Dashboard : Template count text updated to 1600+, with new WDesignKit install and activate messages.
+- Fix : Post Listing : Pagination no longer shows an empty last page when Offset Posts is used.
+- Fix : Post Listing : The NEXT link in standard pagination now shows on pages where the block is not the main query.
+- Fix : Creative Image : A linked image no longer gets a fixed "Creative Image" aria-label that replaced the image alt text. The label is now added only when you set one.
 
 = 5.0.11 = 17 Nov 2026
 - Security: Restricted button-preset create/update/delete abilities to administrators and sanitized preset values written to the generated CSS.

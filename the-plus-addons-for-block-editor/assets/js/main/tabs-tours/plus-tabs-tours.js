@@ -300,9 +300,14 @@ document.addEventListener( 'DOMContentLoaded', function () {
  * work), then scrolls. It runs on load, on hashchange, and on same-page
  * anchor clicks, the last being the case a load-time handler cannot cover.
  *
- * A hash pointing at a tab header itself is left alone, so the existing
- * header handling keeps ownership of it.
+ * A hash can also name a tab header itself (the tab's Unique ID, e.g.
+ * #testing3). That tab is opened too, so a same-page link to a tab works
+ * without opening a new window.
  */
+// True while tpgbTabsActivateForHash() opens tabs, so its own header clicks
+// don't overwrite the hash being followed (e.g. an anchor inside a tab).
+var tpgbTabsHashLock = false;
+
 function tpgbTabsActivateForHash( hash ) {
 	if ( ! hash || '#' === hash ) {
 		return false;
@@ -317,11 +322,30 @@ function tpgbTabsActivateForHash( hash ) {
 	if ( ! target || ! target.closest ) {
 		return false;
 	}
+	var panel = null;
+	var scrollTo = target;
+
 	if ( target.classList && target.classList.contains( 'tpgb-tab-header' ) ) {
-		return false;
+		// Link to a tab itself: open the panel that header controls, in its own
+		// tabs block (not a nested one that reuses the same data-tab index).
+		var ownWrapper = target.closest( '.tpgb-tabs-wrapper' );
+		var tabIndex   = target.getAttribute( 'data-tab' );
+		if ( ! ownWrapper || null === tabIndex ) {
+			return false;
+		}
+		var panels = ownWrapper.querySelectorAll( ".tpgb-tab-content[data-tab='" + tabIndex + "']" );
+		for ( var p = 0; p < panels.length; p++ ) {
+			if ( panels[ p ].closest( '.tpgb-tabs-wrapper' ) === ownWrapper ) {
+				panel = panels[ p ];
+				break;
+			}
+		}
+		// Headers are hidden in the mobile accordion layout; scroll to the tabs block then.
+		scrollTo = ownWrapper;
+	} else {
+		panel = target.closest( '.tpgb-tab-content' );
 	}
 
-	var panel = target.closest( '.tpgb-tab-content' );
 	if ( ! panel ) {
 		return false;
 	}
@@ -336,6 +360,8 @@ function tpgbTabsActivateForHash( hash ) {
 		node = parent && parent.closest ? parent.closest( '.tpgb-tab-content' ) : null;
 	}
 
+	tpgbTabsHashLock = true;
+	try {
 	chain.forEach( function ( item ) {
 		var wrapper = item.closest( '.tpgb-tabs-wrapper' );
 		if ( ! wrapper ) {
@@ -361,11 +387,14 @@ function tpgbTabsActivateForHash( hash ) {
 			mobile.click();
 		}
 	} );
+	} finally {
+		tpgbTabsHashLock = false;
+	}
 
 	// Let the panel become visible before measuring it.
 	window.requestAnimationFrame( function () {
 		window.requestAnimationFrame( function () {
-			target.scrollIntoView( { behavior: 'smooth', block: 'start' } );
+			scrollTo.scrollIntoView( { behavior: 'smooth', block: 'start' } );
 		} );
 	} );
 
@@ -404,4 +433,52 @@ document.addEventListener( 'click', function ( e ) {
 			window.history.replaceState( null, '', hash );
 		}
 	}
+} );
+
+/**
+ * Keep the URL hash in step with the open tab.
+ *
+ * When the page URL already carries a hash (e.g. it was opened from a link to
+ * #testing3), clicking another tab swaps the hash for that tab's ID, so the
+ * address bar always points at the tab on screen and can be copied or reloaded.
+ * replaceState is used, so no history entry is added and no hashchange fires.
+ */
+document.addEventListener( 'click', function ( e ) {
+	if ( tpgbTabsHashLock || ! window.history || ! window.history.replaceState ) {
+		return;
+	}
+
+	var hash = window.location.hash;
+	if ( ! hash || '#' === hash ) {
+		return;
+	}
+
+	var el = e.target && e.target.closest ? e.target.closest( '.tpgb-tab-header, .tab-mobile-title' ) : null;
+	if ( ! el ) {
+		return;
+	}
+
+	var wrapper = el.closest( '.tpgb-tabs-wrapper' );
+	if ( ! wrapper ) {
+		return;
+	}
+
+	var header = el;
+	if ( el.classList.contains( 'tab-mobile-title' ) ) {
+		// Mobile accordion title: use the matching tab header of the same block.
+		header = null;
+		var headers = wrapper.querySelectorAll( ".tpgb-tab-header[data-tab='" + el.getAttribute( 'data-tab' ) + "']" );
+		for ( var h = 0; h < headers.length; h++ ) {
+			if ( headers[ h ].closest( '.tpgb-tabs-wrapper' ) === wrapper ) {
+				header = headers[ h ];
+				break;
+			}
+		}
+	}
+
+	if ( ! header || ! header.id || '#' + header.id === hash ) {
+		return;
+	}
+
+	window.history.replaceState( null, '', '#' + header.id );
 } );

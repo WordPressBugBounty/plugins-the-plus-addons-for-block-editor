@@ -4,7 +4,7 @@ Donate link: https://nexterwp.com/nexter-blocks/
 Tags: gutenberg blocks, page builder, site builder, block editor, wordpress blocks
 Requires at least: 5.6
 Tested up to: 7.1
-Stable tag: 5.0.12
+Stable tag: 5.0.13
 Requires PHP: 7.4
 License: GPLv3
 License URI: https://opensource.org/licenses/GPL-3.0
@@ -323,6 +323,10 @@ Nexter Blocks may connect to external services only when the related feature is 
 == Changelog ==
 
 ### View Complete Changelog at [changelog.nexterwp.com](https://roadmap.nexterwp.com/en/changelogs)
+
+= 5.0.13 = 1 Dec 2026
+- Improvement : AI Abilities : Updated the Process Steps ability text and the typography skill guidance (settings override replaces the whole group).
+- Improvement : Admin : Added the Cyber Monday sale notice.
 
 = 5.0.12 = 30 Nov 2026
 - Fix : Form : Fields inserted through AI abilities (MCP) now render on the frontend and validate in the editor.

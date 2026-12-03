@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv3.
 msgid ""
 msgstr ""
-"Project-Id-Version: Nexter Blocks 5.0.12\n"
+"Project-Id-Version: Nexter Blocks 5.0.13\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/the-plus-addons-for-block-editor\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-27T10:10:50+00:00\n"
+"POT-Creation-Date: 2026-12-02T05:23:51+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: the-plus-addons-for-block-editor\n"
@@ -170,7 +170,6 @@ msgid "00"
 msgstr ""
 
 #: classes/blocks/tp-creative-image/index.php:32
-#: classes/blocks/tp-creative-image/index.php:93
 #: assets/js/admin/blocks-pro.js:1
 msgid "Creative Image"
 msgstr ""
@@ -634,11 +633,11 @@ msgid "27 WooCommerce Blocks"
 msgstr ""
 
 #: classes/tp-admin.php:124
-msgid "Black Friday"
+msgid "Cyber Monday 40% OFF"
 msgstr ""
 
 #: classes/tp-admin.php:126
-msgid "Black Friday Sale: Build WordPress Pages With AI, Get Nexter Blocks Pro at Up to 40% OFF"
+msgid "Cyber Monday Sale: Build WordPress Pages With AI, Get Nexter Blocks Pro at Up to 40% OFF"
 msgstr ""
 
 #: classes/tp-admin.php:127
@@ -1785,6 +1784,14 @@ msgstr ""
 
 #: includes/abilities/add-tpgb-pro-paragraph.php:808
 msgid "tpgb/tp-pro-paragraph is not registered."
+msgstr ""
+
+#: includes/abilities/add-tpgb-process-steps.php:22
+msgid "Add Nexter Blocks Process Steps"
+msgstr ""
+
+#: includes/abilities/add-tpgb-process-steps.php:23
+msgid "Adds the Nexter Blocks Process Steps block (tpgb/tp-process-steps) with a list of steps (title/desc/icon/image/text), layout style variation, optional counter indicator, connector separator styling, full typography/colors for title/description/icon/text/counter, per-state backgrounds/borders/radii/shadows for icon, counter, content card, and step wrapper, plus standard animation, visibility, identity, layout, transition, global wrapper styling, and transform settings."
 msgstr ""
 
 #: includes/abilities/add-tpgb-progress-bar.php:18

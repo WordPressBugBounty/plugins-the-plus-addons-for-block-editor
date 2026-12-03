@@ -85,13 +85,13 @@ if ( ! class_exists( 'Tpgb_Admin' ) ) {
 				return false;
 			}
 
-			if ( get_option( 'nexter_block_bfcm_2026_dismissed' ) ) {
+			if ( get_option( 'nexter_block_cm_2026_dismissed' ) ) {
 				return false;
 			}
 
 			$now   = current_time( 'timestamp' ); // phpcs:ignore WordPress.DateTime.CurrentTimeTimestamp.Requested
-			$start = strtotime( '2026-11-13 00:00:00' );
-			$end   = strtotime( '2026-12-05 23:59:59' );
+			$start = strtotime( '2026-12-01 00:00:00' );
+			$end   = strtotime( '2026-12-07 23:59:59' );
 
 			return ( $now >= $start && $now <= $end );
 		}
@@ -119,18 +119,18 @@ if ( ! class_exists( 'Tpgb_Admin' ) ) {
 				__( '27 WooCommerce Blocks', 'the-plus-addons-for-block-editor' ),
 			);
 
-			echo '<div class="notice notice-info is-dismissible nxt-notice-wrap" data-notice-id="' . esc_attr( 'nexter_block_bfcm_2026' ) . '" style="border:1px solid #DCDCDE;border-left:6px solid #E1251B;padding:0;margin:15px 0;background:#fff;">';
+			echo '<div class="notice notice-info is-dismissible nxt-notice-wrap" data-notice-id="' . esc_attr( 'nexter_block_cm_2026' ) . '" style="border:1px solid #DCDCDE;border-left:6px solid #02b9fa;padding:0;margin:15px 0;background:#fff;">';
 			echo '<div class="nexter-license-activate" style="display:flex;align-items:center;gap:38px;padding:20px 48px 20px 38px;">';
-			echo '<div class="nexter-license-icon" style="display:flex;"><img src="' . esc_url( TPGB_URL . 'assets/images/nxt-bfsale.png' ) . '" alt="' . esc_attr__( 'Black Friday', 'the-plus-addons-for-block-editor' ) . '" style="width:136px;height:136px;"></div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Built from escaped strings above.
+			echo '<div class="nexter-license-icon" style="display:flex;"><img src="' . esc_url( TPGB_URL . 'assets/images/nxt-cyber-monday.png' ) . '" alt="' . esc_attr__( 'Cyber Monday 40% OFF', 'the-plus-addons-for-block-editor' ) . '" style="width:136px;height:136px;"></div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Built from escaped strings above.
 			echo '<div class="nexter-license-content">';
-			echo '<h2 style="    margin: 0 0 10px;padding: 0;font-size: 16px;font-weight: 600;line-height: 1.4;color: #1d2327;">' . esc_html__( 'Black Friday Sale: Build WordPress Pages With AI, Get Nexter Blocks Pro at Up to 40% OFF', 'the-plus-addons-for-block-editor' ) . '</h2>';
+			echo '<h2 style="    margin: 0 0 10px;padding: 0;font-size: 16px;font-weight: 600;line-height: 1.4;color: #1d2327;">' . esc_html__( 'Cyber Monday Sale: Build WordPress Pages With AI, Get Nexter Blocks Pro at Up to 40% OFF', 'the-plus-addons-for-block-editor' ) . '</h2>';
 			echo '<p style="margin: 0 0 8px;padding: 0;font-size: 13px;color: #50575e;">' . esc_html__( 'Our biggest sale of the year is live. Generate content and images with AI, or build full pages from one prompt, using 120+ Gutenberg blocks.', 'the-plus-addons-for-block-editor' ) . '</p>';
 			echo '<ul style="display: flex;flex-wrap: wrap;gap: 4px 20px;margin: 0 0 14px;padding: 0;list-style: none;">';
 			foreach ( $bullets as $bullet ) {
 				echo '<li style="position: relative;margin: 0;font-size: 13px;color: #1d2327;">&bull;&nbsp;' . esc_html( $bullet ) . '</li>';
 			}
 			echo '</ul>';
-			echo '<a href="' . esc_url( 'https://nexterwp.com/pricing/?utm_source=wpbackend&utm_medium=admin&utm_campaign=blackfriday2026' ) . '" target="_blank" rel="noopener noreferrer" class="nxt-nobtn-primary" style="display: inline-block;padding: 8px 26px;border-radius: 4px;background-color: #E1251B !important;color: #fff;font-size: 13px;font-weight: 500;text-decoration: none;">' . esc_html__( 'Get Offer', 'the-plus-addons-for-block-editor' ) . '</a>';
+			echo '<a href="' . esc_url( 'https://nexterwp.com/pricing/?utm_source=wpbackend&utm_medium=admin&utm_campaign=blackfriday2026' ) . '" target="_blank" rel="noopener noreferrer" class="nxt-nobtn-primary" style="display: inline-block;padding: 8px 26px;border-radius: 4px;background-color: #02b9fa !important;color: #000 !important;font-size: 13px;font-weight: 500;text-decoration: none;">' . esc_html__( 'Get Offer', 'the-plus-addons-for-block-editor' ) . '</a>';
 			echo '</div>';
 			echo '</div>';
 			echo '</div>';

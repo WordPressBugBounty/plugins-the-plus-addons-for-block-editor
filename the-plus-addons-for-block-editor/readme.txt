@@ -3,8 +3,8 @@ Contributors: posimyththemes, jigar9998, sagarpatel124
 Donate link: https://nexterwp.com/nexter-blocks/
 Tags: gutenberg blocks, page builder, site builder, block editor, wordpress blocks
 Requires at least: 5.6
-Tested up to: 7.1
-Stable tag: 5.0.13
+Tested up to: 7.2
+Stable tag: 5.0.14
 Requires PHP: 7.4
 License: GPLv3
 License URI: https://opensource.org/licenses/GPL-3.0
@@ -323,6 +323,15 @@ Nexter Blocks may connect to external services only when the related feature is 
 == Changelog ==
 
 ### View Complete Changelog at [changelog.nexterwp.com](https://roadmap.nexterwp.com/en/changelogs)
+
+= 5.0.14 = 4 Dec 2026
+- Fix: Container – Boxed Width range now accepts the full value range (up to 1600px, 100% in percent units) instead of stopping at a low limit.
+- Fix: Button – Max Width range no longer caps early; limits now follow the selected unit (px / %).
+- Fix: Flex Basis controls (Container / Flex settings) – slider and typed values now respect per-unit limits.
+- Security Fix : Display Rules : Blocks hidden by display rules no longer appear in REST API responses, post excerpts or feeds.
+- Security Fix : Social Reviews : "Show More" / "Show Less" text is now sanitized and displayed as plain text.
+- Improvement: Range control now supports optional per-unit min/max limits. Existing controls are unchanged.
+- Improvement: WordPress 7.2 compatibility.
 
 = 5.0.13 = 1 Dec 2026
 - Improvement : AI Abilities : Updated the Process Steps ability text and the typography skill guidance (settings override replaces the whole group).

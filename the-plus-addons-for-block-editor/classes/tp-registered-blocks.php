@@ -1728,6 +1728,45 @@ class Tpgb_Library {
 	}
 
 	/**
+	 * Post types a template id may point to: reusable blocks (Patterns) and Nexter Builder templates.
+	 *
+	 * @since 5.0.14
+	 * @return array
+	 */
+	public function tpgb_template_post_types() {
+		return (array) apply_filters( 'tpgb_template_post_types', array( 'wp_block', 'nxt_builder' ) );
+	}
+
+	/**
+	 * Whether a post may be rendered as a template for the current visitor.
+	 * Only published, non-password posts of a template post type or of a publicly viewable
+	 * post type that the current user can read. Stops a template id from exposing private
+	 * post types (e.g. stored form submissions).
+	 *
+	 * @since 5.0.14
+	 * @param WP_Post|int $post           The post.
+	 * @param bool        $templates_only Accept template post types only.
+	 * @return bool
+	 */
+	public function tpgb_can_render_template( $post, $templates_only = false ) {
+		$post = get_post( $post );
+		if ( ! $post instanceof WP_Post ) {
+			return false;
+		}
+		if ( 'publish' !== get_post_status( $post ) || post_password_required( $post ) || '' !== (string) $post->post_password ) {
+			return false;
+		}
+		$is_template = in_array( $post->post_type, $this->tpgb_template_post_types(), true );
+		if ( ! $is_template && ( $templates_only || ! is_post_type_viewable( $post->post_type ) ) ) {
+			return false;
+		}
+		if ( ! $is_template && ! current_user_can( 'read_post', $post->ID ) ) {
+			return false;
+		}
+		return true;
+	}
+
+	/**
 	 * Template Post Do block
 	 *
 	 * @since 1.1.2
@@ -1739,7 +1778,7 @@ class Tpgb_Library {
 			$new_post_id = apply_filters( 'wpml_object_id', $post_id, get_post_type( $post_id ), true );
 			$new_post_id = ( $new_post_id ) ? $new_post_id : $post_id;
 			$block_post  = get_post( $new_post_id );
-			if ( $block_post && ! is_wp_error( $block_post ) && 'publish' === get_post_status( $block_post ) ) {
+			if ( $block_post && ! is_wp_error( $block_post ) && $this->tpgb_can_render_template( $block_post ) ) {
 				$this->plus_template_blocks[] = $new_post_id;
 				$content                      = ( isset( $block_post->post_content ) ) ? $block_post->post_content : '';
 				if ( isset( $content ) ) {
@@ -3206,6 +3245,120 @@ class Tpgb_Library {
 	}
 
 	/**
+	 * Whether the current request is a block-editor REST request (context=edit)
+	 * from a user who can edit posts. Only these requests skip Display Rules.
+	 *
+	 * @since 5.0.14
+	 * @return bool
+	 */
+	public function tpgb_is_editor_rest_request() {
+		if ( ! defined( 'REST_REQUEST' ) || ! REST_REQUEST ) {
+			return false;
+		}
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		$context = isset( $_REQUEST['context'] ) ? sanitize_key( wp_unslash( $_REQUEST['context'] ) ) : '';
+		return 'edit' === $context && current_user_can( 'edit_posts' );
+	}
+
+	/**
+	 * Whether a parsed block has Display Rules that hide it for the current visitor.
+	 *
+	 * @since 5.0.14
+	 * @param array $block Parsed block.
+	 * @return bool
+	 */
+	public function tpgb_block_hidden_by_rules( $block ) {
+		if ( empty( $block['attrs']['tpgbDisrule'] ) || ! class_exists( 'Tpgb_Blocks_Global_Options' ) ) {
+			return false;
+		}
+		$global_blocks = Tpgb_Blocks_Global_Options::get_instance();
+		$options       = array_merge( $global_blocks::render_block_default_attributes(), $block['attrs'] );
+		return '' === $global_blocks::block_row_conditional_render( $options, '1' );
+	}
+
+	/**
+	 * Apply Display Rules before a non-Nexter block renders, so the block and
+	 * all its inner blocks are skipped when the rule fails (any context).
+	 *
+	 * @since 5.0.14
+	 * @param string|null $pre_render  Short-circuit value.
+	 * @param array       $parsed_block Parsed block.
+	 * @return string|null
+	 */
+	public function tpgb_pre_render_display_rules( $pre_render, $parsed_block ) {
+		if ( null !== $pre_render || empty( $parsed_block['blockName'] ) || 0 === strpos( $parsed_block['blockName'], 'tpgb/' ) ) {
+			return $pre_render;
+		}
+		if ( $this->tpgb_is_editor_rest_request() ) {
+			return $pre_render;
+		}
+		return $this->tpgb_block_hidden_by_rules( $parsed_block ) ? '' : $pre_render;
+	}
+
+	/**
+	 * Remove blocks hidden by Display Rules (with their inner blocks) from a list of parsed blocks.
+	 *
+	 * @since 5.0.14
+	 * @param array $blocks Parsed blocks.
+	 * @return array
+	 */
+	public function tpgb_prune_rule_hidden_blocks( $blocks ) {
+		$out = array();
+		foreach ( $blocks as $block ) {
+			if ( $this->tpgb_block_hidden_by_rules( $block ) ) {
+				continue;
+			}
+			if ( ! empty( $block['innerBlocks'] ) ) {
+				$kept  = array();
+				$inner = array();
+				$index = 0;
+				foreach ( $block['innerContent'] as $chunk ) {
+					if ( is_string( $chunk ) ) {
+						$inner[] = $chunk;
+						continue;
+					}
+					$child = isset( $block['innerBlocks'][ $index ] ) ? $block['innerBlocks'][ $index ] : null;
+					++$index;
+					if ( null === $child || $this->tpgb_block_hidden_by_rules( $child ) ) {
+						continue;
+					}
+					$pruned  = $this->tpgb_prune_rule_hidden_blocks( array( $child ) );
+					$kept[]  = $pruned[0];
+					$inner[] = null;
+				}
+				$block['innerBlocks']  = $kept;
+				$block['innerContent'] = $inner;
+			}
+			$out[] = $block;
+		}
+		return $out;
+	}
+
+	/**
+	 * Build auto excerpts (REST excerpt, RSS description, archives) without
+	 * blocks hidden by Display Rules. Core renders wrapper blocks' inner blocks
+	 * on their own, so the outer block's rule would otherwise never run.
+	 *
+	 * @since 5.0.14
+	 * @param string       $text Excerpt text.
+	 * @param WP_Post|null $post Post.
+	 * @return string
+	 */
+	public function tpgb_excerpt_display_rules( $text, $post = null ) {
+		if ( '' !== trim( (string) $text ) ) {
+			return $text;
+		}
+		$post = get_post( $post );
+		if ( ! $post instanceof WP_Post || false === strpos( $post->post_content, 'tpgbDisrule' ) ) {
+			return $text;
+		}
+		$clone               = clone $post;
+		$clone->post_content = serialize_blocks( $this->tpgb_prune_rule_hidden_blocks( parse_blocks( $post->post_content ) ) );
+		$clone->filter       = 'raw';
+		return wp_trim_excerpt( '', $clone );
+	}
+
+	/**
 	 * Filters the content of a single block.
 	 *
 	 * @since 1.3.0.2
@@ -3216,7 +3369,7 @@ class Tpgb_Library {
 	 */
 	public function render_block( $block_content, $block ) {
 
-		if ( defined( 'REST_REQUEST' ) && REST_REQUEST ) {
+		if ( $this->tpgb_is_editor_rest_request() ) {
 			return $block_content;
 		}
 		if ( $block['blockName'] ) {
@@ -3625,6 +3778,8 @@ class Tpgb_Library {
 		$this->get_registered_blocks();
 		$this->plus_template_blocks = array();
 		add_filter( 'render_block', array( $this, 'render_block' ), 1000, 2 );
+		add_filter( 'pre_render_block', array( $this, 'tpgb_pre_render_display_rules' ), 10, 2 );
+		add_filter( 'get_the_excerpt', array( $this, 'tpgb_excerpt_display_rules' ), 9, 2 );
 
 		add_filter( 'plus_template_parse_blocks', array( $this, 'plus_template_load_parse_blocks' ) );
 		add_action( 'wp_footer', array( $this, 'generate_scripts_frontend' ) ); // wp_print_footer_scripts.

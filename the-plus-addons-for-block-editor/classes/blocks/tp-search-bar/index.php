@@ -628,8 +628,12 @@ function tpgb_search( $on_load_attr = array() ) {
 		$search_data = $json_string['searchData'];
 	}
 
-	$style        = ! empty( $new_post['style'] ) ? $new_post['style'] : 'style-1';
-	$temp_id      = ! empty( $new_post['tempId'] ) ? $new_post['tempId'] : '';
+	$style   = ! empty( $new_post['style'] ) ? $new_post['style'] : 'style-1';
+	$temp_id = ! empty( $new_post['tempId'] ) ? absint( $new_post['tempId'] ) : '';
+	// The result template must be a Pattern / Nexter template, never an arbitrary post id from the request.
+	if ( ! empty( $temp_id ) && ! Tpgb_Library()->tpgb_can_render_template( $temp_id, true ) ) {
+		$temp_id = '';
+	}
 	$style_column = ! empty( $new_post['styleColumn'] ) ? $new_post['styleColumn'] : 'tpgb-col-12 tpgb-col-lg-12 tpgb-col-md-12 tpgb-col-sm-12 tpgb-col-12';
 	// $default_data = !empty($new_post['DefaultData']) ? $new_post['DefaultData'] : ''; // phpcs:ignore Squiz.PHP.CommentedOutCode.Found
 
@@ -644,8 +648,8 @@ function tpgb_search( $on_load_attr = array() ) {
 
 	$enable_default_stxt = 0;
 	$post_type           = '';
-	if ( ! empty( $search_data ) && ! empty( $search_data['post_type'] ) ) {
-		$post_type = sanitize_text_field( $search_data['post_type'] );
+	if ( ! empty( $search_data ) && ! empty( $search_data['post_type'] ) && is_string( $search_data['post_type'] ) ) {
+		$post_type = sanitize_key( $search_data['post_type'] );
 	} else {
 		$enable_default_stxt = 1;
 		$post_type           = $def_post;
@@ -690,6 +694,37 @@ function tpgb_search( $on_load_attr = array() ) {
 				} else {
 					$post_type = 'any';
 				}
+			}
+		}
+	}
+
+	// Search only post types visitors can view. Request values (searchData[post_type], DefaultData,
+	// taxonomy_*) must never reach WP_Query for private post types such as stored form entries.
+	// DefaultData[Def_Post] is a list when the block is limited to chosen post types: keep it a list
+	// (dropping non-viewable entries) so the search stays limited instead of widening to 'any'.
+	if ( is_array( $post_type ) ) {
+		$post_type = array_values(
+			array_filter(
+				array_map( 'sanitize_key', array_filter( $post_type, 'is_string' ) ),
+				function ( $pt ) {
+					$pt_object = get_post_type_object( $pt );
+					return $pt_object && is_post_type_viewable( $pt_object );
+				}
+			)
+		);
+		if ( empty( $post_type ) ) {
+			$response['error']   = 1;
+			$response['message'] = 'invalid post type';
+			wp_send_json_success( $response );
+		}
+	} else {
+		$post_type = is_string( $post_type ) ? sanitize_key( $post_type ) : 'any';
+		if ( 'any' !== $post_type ) {
+			$pt_object = get_post_type_object( $post_type );
+			if ( ! $pt_object || ! is_post_type_viewable( $pt_object ) ) {
+				$response['error']   = 1;
+				$response['message'] = 'invalid post type';
+				wp_send_json_success( $response );
 			}
 		}
 	}

@@ -1760,7 +1760,10 @@ class Tpgb_Library {
 		if ( ! $is_template && ( $templates_only || ! is_post_type_viewable( $post->post_type ) ) ) {
 			return false;
 		}
-		if ( ! $is_template && ! current_user_can( 'read_post', $post->ID ) ) {
+		// Logged-out visitors have no read capability, so publicly viewable posts must pass on their own.
+		// is_post_publicly_viewable() needs WordPress 5.7.
+		$is_public = function_exists( 'is_post_publicly_viewable' ) ? is_post_publicly_viewable( $post ) : is_post_type_viewable( $post->post_type );
+		if ( ! $is_template && ! $is_public && ! current_user_can( 'read_post', $post->ID ) ) {
 			return false;
 		}
 		return true;

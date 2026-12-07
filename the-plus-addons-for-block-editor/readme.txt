@@ -4,7 +4,7 @@ Donate link: https://nexterwp.com/nexter-blocks/
 Tags: gutenberg blocks, page builder, site builder, block editor, wordpress blocks
 Requires at least: 5.6
 Tested up to: 7.2
-Stable tag: 5.0.14
+Stable tag: 5.0.15
 Requires PHP: 7.4
 License: GPLv3
 License URI: https://opensource.org/licenses/GPL-3.0
@@ -323,6 +323,16 @@ Nexter Blocks may connect to external services only when the related feature is 
 == Changelog ==
 
 ### View Complete Changelog at [changelog.nexterwp.com](https://roadmap.nexterwp.com/en/changelogs)
+
+= 5.0.15 = 7 Dec 2026
+- Security Fix: Search Bar result template now only renders Patterns / Nexter templates and only searches public post types.
+- Security Fix: Carousel (Splide) options from data-splide are now sanitized to prevent script injection.
+- Security Fix: Form block now escapes field names/values in responses and emails, and validates From / Reply-To / Cc / Bcc headers.
+- Security Fix: Tooltip content in Social Icons and Stylist List is now rendered as plain text, and Countdown labels are escaped.
+- Security Fix: Testimonials column values are validated and Post Meta read-time prefix is sanitized.
+- Fix: Templates – A published page or post used as a template (for example through the [tpgb-reusable] shortcode) shows to logged-out visitors again. It was empty for them in 5.0.14.
+- Fix: Search Bar – Searching no longer returns a server error when the page is served from cache and its security token has expired.
+- Improvement: Carousel – The Free carousel script (post-splide.js) was rewritten to match Pro: Carousel Remote and connected blocks (Accordion, Tabs & Tours, Process Steps, Interactive Circle Info, Scroll Navigation) are handled in the same script, and Splide extensions now load only when Auto Scroll is on.
 
 = 5.0.14 = 4 Dec 2026
 - Fix: Container – Boxed Width range now accepts the full value range (up to 1600px, 100% in percent units) instead of stopping at a low limit.

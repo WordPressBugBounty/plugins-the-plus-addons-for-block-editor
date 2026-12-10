@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv3.
 msgid ""
 msgstr ""
-"Project-Id-Version: Nexter Blocks 5.0.15\n"
+"Project-Id-Version: Nexter Blocks 5.0.16\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/the-plus-addons-for-block-editor\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-07T06:25:08+00:00\n"
+"POT-Creation-Date: 2026-12-10T06:00:14+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: the-plus-addons-for-block-editor\n"
@@ -374,14 +374,14 @@ msgid "Button Image"
 msgstr ""
 
 #. translators: %d: number of search results found.
-#: classes/blocks/tp-search-bar/index.php:1149
+#: classes/blocks/tp-search-bar/index.php:1156
 #, php-format
 msgid "You have %d result but select reusable block for layout"
 msgid_plural "You have %d results but select reusable block for layout"
 msgstr[0] ""
 msgstr[1] ""
 
-#: classes/blocks/tp-search-bar/index.php:1221
+#: classes/blocks/tp-search-bar/index.php:1228
 msgid "Thumb Image"
 msgstr ""
 
@@ -416,14 +416,14 @@ msgstr ""
 msgid "Social Youtube"
 msgstr ""
 
-#: classes/blocks/tp-social-embed/index.php:304
+#: classes/blocks/tp-social-embed/index.php:312
 #: includes/plus-settings-options.php:1510
 #: assets/js/admin/blocks-essential.js:1
 #: assets/js/admin/blocks-social.js:1
 msgid "Google Map"
 msgstr ""
 
-#: classes/blocks/tp-social-embed/index.php:332
+#: classes/blocks/tp-social-embed/index.php:340
 #: assets/js/admin/blocks-social.js:1
 msgid "Enter Access Token"
 msgstr ""

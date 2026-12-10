@@ -245,9 +245,10 @@ function splide_init( ele ) {
 
 			// carousel Custom Dots
 			var connElement = document.getElementById( connId ),
-				nextDot = connElement.querySelector( '.tpgb-carodots-item[data-tab="' + parseInt( nextSlide ) + '"]' );
+				nextDot = connElement ? connElement.querySelector( '.tpgb-carodots-item[data-tab="' + parseInt( nextSlide ) + '"]' ) : null;
 
-			if ( nextDot && ! nextDot.classList.contains( 'active' ) ) {
+			// Only auto-click dots of genuine Nexter remote elements.
+			if ( nextDot && connElement.classList.contains( 'tpgb-carousel-remote' ) && ! nextDot.classList.contains( 'active' ) ) {
 				nextDot.click();
 			}
 

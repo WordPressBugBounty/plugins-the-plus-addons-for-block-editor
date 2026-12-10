@@ -1363,7 +1363,7 @@ function tpgb_custom_search_filter( $query ) {
 		$tax_query = array();
 		$post_type = '';
 		if ( isset( $_GET['post_type'] ) && ! empty( $_GET['post_type'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-			$post_type = sanitize_text_field( $_GET['post_type'] ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended, WordPress.Security.ValidatedSanitizedInput,WordPress.Security.NonceVerification.Missing,WordPress.Security.NonceVerification.Recommended
+			$post_type = is_string( $_GET['post_type'] ) ? sanitize_key( wp_unslash( $_GET['post_type'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended, WordPress.Security.ValidatedSanitizedInput
 		}
 		foreach ( $_GET as $key => $value ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 			$sanitized_key = sanitize_text_field( $key );
@@ -1382,7 +1382,7 @@ function tpgb_custom_search_filter( $query ) {
 					$post_types = $taxonomy->object_type;
 					$post_type  = $post_types[0];
 				} elseif ( ! empty( $_GET['post_type'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-					$post_type = sanitize_text_field( $_GET['post_type'] ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended, WordPress.Security.ValidatedSanitizedInput,WordPress.Security.NonceVerification.Missing,WordPress.Security.NonceVerification.Recommended
+					$post_type = is_string( $_GET['post_type'] ) ? sanitize_key( wp_unslash( $_GET['post_type'] ) ) : 'any'; // phpcs:ignore WordPress.Security.NonceVerification.Recommended, WordPress.Security.ValidatedSanitizedInput
 				} else {
 					$post_type = 'any';
 				}
@@ -1398,8 +1398,16 @@ function tpgb_custom_search_filter( $query ) {
 				)
 			);
 		}
+		// Only post types visitors can search publicly (viewable and not excluded from search).
 		if ( ! empty( $post_type ) ) {
-			$query->set( 'post_type', $post_type );
+			if ( 'any' === $post_type ) {
+				$query->set( 'post_type', 'any' );
+			} else {
+				$pt_object = get_post_type_object( $post_type );
+				if ( $pt_object && is_post_type_viewable( $pt_object ) && empty( $pt_object->exclude_from_search ) ) {
+					$query->set( 'post_type', $post_type );
+				}
+			}
 		}
 	}
 	return $query;

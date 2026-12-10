@@ -4,7 +4,7 @@ Donate link: https://nexterwp.com/nexter-blocks/
 Tags: gutenberg blocks, page builder, site builder, block editor, wordpress blocks
 Requires at least: 5.6
 Tested up to: 7.2
-Stable tag: 5.0.15
+Stable tag: 5.0.16
 Requires PHP: 7.4
 License: GPLv3
 License URI: https://opensource.org/licenses/GPL-3.0
@@ -323,6 +323,18 @@ Nexter Blocks may connect to external services only when the related feature is 
 == Changelog ==
 
 ### View Complete Changelog at [changelog.nexterwp.com](https://roadmap.nexterwp.com/en/changelogs)
+
+= 5.0.16 = 10 Dec 2026
+- Improvement: Post Listing – Pagination on blog, archive and search pages now uses a per-block query (?tpgb-page-<block id>=N) when the block's Posts Per Page differs from Settings > Reading, so it paginates correctly.
+- Fix: Button – Animated content inner width now fills the button.
+- Fix: Container – Grid Column Gap and Row Gap sliders now accept lower values: px 0–1600, % and vw 0–100.
+- Fix: Spacing controls – rem values are now saved and output correctly.
+- Fix: Dashboard – Free Shipping Progress Bar now appears in the WooCommerce block list.
+- Fix: Code Highlighter – No longer crashes in the editor when a saved page is reopened.
+- Security Fix: Search Bar front-end search now only applies public, searchable post types from the URL, and the result template is limited to Patterns / Nexter templates.
+- Security Fix: Social Embed YouTube iframe source is validated and output as a quoted, escaped URL.
+- Security Fix: Video player lazy-load iframe now copies only allowlisted attributes and accepts only https YouTube / Vimeo sources.
+- Security Fix: Carousel auto-sync now clicks dots only on genuine Nexter remote elements.
 
 = 5.0.15 = 7 Dec 2026
 - Security Fix: Search Bar result template now only renders Patterns / Nexter templates and only searches public post types.

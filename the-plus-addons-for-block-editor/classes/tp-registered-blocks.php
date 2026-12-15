@@ -2487,6 +2487,13 @@ class Tpgb_Library {
 			return;
 		}
 
+		// A password-protected post that is still locked renders only the
+		// password form, so no blocks were collected. Do not cache that empty
+		// list, or the unlocked page would load without block CSS/JS.
+		if ( $this->is_password_locked_post() ) {
+			return;
+		}
+
 		if ( has_filter( 'tpgb_extra_load_css_js' ) ) {
 			$this->transient_blocks = apply_filters( 'tpgb_extra_load_css_js', $this->transient_blocks );
 		}
@@ -3654,6 +3661,63 @@ class Tpgb_Library {
 	}
 
 	/**
+	 * Current post is password protected and the password has not been entered.
+	 *
+	 * @since 5.0.14
+	 * @return bool
+	 */
+	public function is_password_locked_post() {
+		if ( ! is_numeric( self::$tpgb_post_id ) || ! is_singular() ) {
+			return false;
+		}
+		$post = get_post( (int) self::$tpgb_post_id );
+		return ( $post && ! empty( $post->post_password ) && post_password_required( $post ) );
+	}
+
+	/**
+	 * Current post is password protected, already unlocked, and contains Nexter blocks.
+	 *
+	 * @since 5.0.14
+	 * @return bool
+	 */
+	public function is_unlocked_password_post_with_blocks() {
+		if ( ! is_numeric( self::$tpgb_post_id ) || ! is_singular() ) {
+			return false;
+		}
+		$post = get_post( (int) self::$tpgb_post_id );
+		if ( ! $post || empty( $post->post_password ) || post_password_required( $post ) ) {
+			return false;
+		}
+		return false !== strpos( (string) $post->post_content, '<!-- wp:tpgb/' );
+	}
+
+	/**
+	 * Unlocked password post whose cached block list misses blocks used in its content.
+	 * Checked once per post revision so a block that never renders cannot
+	 * force a rebuild on every visit.
+	 *
+	 * @since 5.0.17
+	 * @param array $blocks Cached block names.
+	 * @return bool
+	 */
+	public function password_post_blocks_missing( $blocks ) {
+		if ( ! is_array( $blocks ) || ! $this->is_unlocked_password_post_with_blocks() ) {
+			return false;
+		}
+		$post = get_post( (int) self::$tpgb_post_id );
+		$stamp = (string) $post->post_modified_gmt;
+		if ( get_post_meta( $post->ID, '_tpgb_pw_heal', true ) === $stamp ) {
+			return false;
+		}
+		update_post_meta( $post->ID, '_tpgb_pw_heal', $stamp );
+		if ( ! preg_match_all( '/<!-- wp:(tpgb\/[a-z0-9-]+)/', (string) $post->post_content, $m ) ) {
+			return false;
+		}
+		$used = array_intersect( array_unique( $m[1] ), array_keys( (array) $this->tpgb_registered_blocks ) );
+		return ! empty( array_diff( $used, $blocks ) );
+	}
+
+	/**
 	 * Requires update.
 	 *
 	 * @return mixed The result.
@@ -3665,6 +3729,15 @@ class Tpgb_Library {
 		$post_updated_at = $this->get_posts_metadata( self::$tpgb_post_id, '_block_css', 'updated_at', $this->plus_uid . '_updated_at' );
 
 		if ( false === $blocks ) {
+			return true;
+		}
+		// Self-heal: older versions cached an empty block list when a
+		// password-protected post was viewed before the password was entered.
+		// Also covers a non-empty list that holds only header/footer template
+		// blocks, which hid the post's own blocks (ticket 22964).
+		if ( ( empty( $blocks ) || $this->password_post_blocks_missing( $blocks ) ) && $this->is_unlocked_password_post_with_blocks() ) {
+			// Drop the stale stamp so check_generate_script() also regenerates.
+			$this->remove_posts_metadata( self::$tpgb_post_id, '_block_css', 'updated_at', $this->plus_uid . '_updated_at' );
 			return true;
 		}
 		if ( false === $save_updated_at ) {

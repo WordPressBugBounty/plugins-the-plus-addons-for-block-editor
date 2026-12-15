@@ -4,7 +4,7 @@ Donate link: https://nexterwp.com/nexter-blocks/
 Tags: gutenberg blocks, page builder, site builder, block editor, wordpress blocks
 Requires at least: 5.6
 Tested up to: 7.2
-Stable tag: 5.0.16
+Stable tag: 5.0.17
 Requires PHP: 7.4
 License: GPLv3
 License URI: https://opensource.org/licenses/GPL-3.0
@@ -323,6 +323,16 @@ Nexter Blocks may connect to external services only when the related feature is 
 == Changelog ==
 
 ### View Complete Changelog at [changelog.nexterwp.com](https://roadmap.nexterwp.com/en/changelogs)
+
+= 5.0.17 = 15 Dec 2026
+- Security Fix: Pattern (reusable block) loading no longer returns password-protected patterns to visitors who cannot edit them.
+- Security Fix: Cross-site copy/paste media import is limited to image files and to users who can upload files.
+- Security Fix: Author details in REST responses are only exposed to users allowed to see them.
+- Security Fix: Blockquote icon class is now sanitised before output.
+- Improvement: Search Bar results never list password-protected posts.
+- Fix: Accordion item with a Unique ID now opens when its link (#id) is used, on page load and on the same page.
+- Improvement: Security hardening across pattern loading, media import and block output.
+- Security Fix: Additional output escaping hardening in Info Box, Search Bar, Breadcrumbs and Post Title, and stricter input filtering for AI Abilities block settings.
 
 = 5.0.16 = 10 Dec 2026
 - Improvement: Post Listing – Pagination on blog, archive and search pages now uses a per-block query (?tpgb-page-<block id>=N) when the block's Posts Per Page differs from Settings > Reading, so it paginates correctly.

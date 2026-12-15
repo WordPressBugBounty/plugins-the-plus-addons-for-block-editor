@@ -253,6 +253,12 @@ function tpgb_tp_search_bar_render_callback( $attr, $content ) { // phpcs:ignore
 			'loadPagetxt' => ! empty( $attr['counterText'] ) ? $attr['counterText'] : '',
 		);
 	}
+	// Sanitize author-controlled text before it is encoded into the data attribute.
+	foreach ( $page_data as $pd_key => $pd_val ) {
+		if ( is_string( $pd_val ) ) {
+			$page_data[ $pd_key ] = sanitize_text_field( $pd_val );
+		}
+	}
 	$lpagesetting = $page_data;
 	$page_json    = wp_json_encode( $page_data, true );
 
@@ -350,7 +356,7 @@ function tpgb_tp_search_bar_render_callback( $attr, $content ) { // phpcs:ignore
 		Tpgb_Library()->plus_do_block( $attr['blockTemplate'] );
 	}
 
-	$output .= '<div class="tpgb-search-bar tpgb-relative-block tpgb-block-' . esc_attr( $block_id ) . ' ' . esc_attr( $block_class ) . ' ' . esc_attr( $dis_input_class ) . '" data-id="' . esc_attr( $block_id ) . '" data-ajax_search= \'' . $dataattr . '\' data-result-setting= \'' . $result_on_off . '\' data-genericfilter=' . $g_farray . ' data-pagination-data= \'' . $page_json . '\' data-acfdata=' . esc_attr( $acf_data ) . ' data-default-data= \'' . $default_setting . '\' data-errormsg="' . htmlspecialchars( $error_message ) . '">';
+	$output .= '<div class="tpgb-search-bar tpgb-relative-block tpgb-block-' . esc_attr( $block_id ) . ' ' . esc_attr( $block_class ) . ' ' . esc_attr( $dis_input_class ) . '" data-id="' . esc_attr( $block_id ) . '" data-ajax_search="' . $dataattr . '" data-result-setting="' . $result_on_off . '" data-genericfilter="' . esc_attr( $g_farray ) . '" data-pagination-data="' . esc_attr( $page_json ) . '" data-acfdata="' . esc_attr( $acf_data ) . '" data-default-data="' . esc_attr( $default_setting ) . '" data-errormsg="' . esc_attr( $error_message ) . '">';
 
 	if ( ! empty( $overlay_tgl ) ) {
 		$output .= '<div class="tpgb-rental-overlay"></div>';
@@ -736,6 +742,7 @@ function tpgb_search( $on_load_attr = array() ) {
 		'orderby'             => 'relevance',
 		'posts_per_page'      => -1,
 		'post_status'         => 'publish',
+		'has_password'        => false, // Never search or list password-protected posts.
 	);
 
 	$seaposts = array();
@@ -754,7 +761,7 @@ function tpgb_search( $on_load_attr = array() ) {
 
 			$result = ( 'fullMatch' === $gfs_type ) ? "{$wpdb->esc_like($sql_content)}" : "%{$wpdb->esc_like($sql_content)}%";
 
-			$publish = $wpdb->prepare( " AND {$wpdb->posts}.post_status= %s ", 'publish' );
+			$publish = $wpdb->prepare( " AND {$wpdb->posts}.post_status= %s ", 'publish' ) . " AND {$wpdb->posts}.post_password = '' ";
 
 			$d_type = '';
 			if ( ! empty( $post_type ) ) {
@@ -800,6 +807,7 @@ function tpgb_search( $on_load_attr = array() ) {
 							'post_type'      => $cat_pt,
 							$cat_type        => $sql_content,
 							'post_status'    => 'publish',
+							'has_password'   => false,
 							'posts_per_page' => -1,
 							'orderby'        => 'name',
 							'order'          => 'ASC',
@@ -826,6 +834,7 @@ function tpgb_search( $on_load_attr = array() ) {
 							'post_type'      => $tag_pt,
 							$tag_type        => $sql_content,
 							'post_status'    => 'publish',
+							'has_password'   => false,
 							'posts_per_page' => -1,
 							'orderby'        => 'name',
 							'order'          => 'ASC',
@@ -848,13 +857,13 @@ function tpgb_search( $on_load_attr = array() ) {
 				$acf_scan_limit = (int) apply_filters( 'tpgb_searchbar_acf_scan_limit', 1000 );
 				if ( ! empty( $post_type ) ) {
 					$acf_prepare = $wpdb->prepare(
-						"SELECT ID FROM {$wpdb->posts} WHERE post_status = 'publish' AND post_type = %s LIMIT %d",
+						"SELECT ID FROM {$wpdb->posts} WHERE post_status = 'publish' AND post_password = '' AND post_type = %s LIMIT %d",
 						$post_type,
 						$acf_scan_limit
 					);
 				} else {
 					$acf_prepare = $wpdb->prepare(
-						"SELECT ID FROM {$wpdb->posts} WHERE post_status = 'publish' AND post_type IN ('post','page','product') LIMIT %d",
+						"SELECT ID FROM {$wpdb->posts} WHERE post_status = 'publish' AND post_password = '' AND post_type IN ('post','page','product') LIMIT %d",
 						$acf_scan_limit
 					);
 				}
@@ -1030,6 +1039,7 @@ function tpgb_search( $on_load_attr = array() ) {
 			array(
 				'post_type'      => $fallback_post_type,
 				'post_status'    => 'publish',
+				'has_password'   => false,
 				'posts_per_page' => $fallback_count,
 				'orderby'        => 'date',
 				'order'          => 'DESC',

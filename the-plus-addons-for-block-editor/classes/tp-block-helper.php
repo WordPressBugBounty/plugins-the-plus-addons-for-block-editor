@@ -1023,7 +1023,7 @@ class Tp_Blocks_Helper {
 				if ( '0' !== $letter_limit_current ) {
 					$searchdata = mb_substr( $searchdata, 0, intval( $letter_limit_current ) );
 				}
-				$crumbs_output                  .= $before . sprintf( $text['search'], esc_html( $searchdata ) ) . $after;
+				$crumbs_output                  .= $before . sprintf( $text['search'], str_replace( array( '[', ']' ), array( '&#91;', '&#93;' ), esc_html( $searchdata ) ) ) . $after;
 				$schema_arr['itemListElement'][] = array(
 					'@type'    => 'ListItem',
 					'position' => ++$breadposi,
@@ -2147,6 +2147,12 @@ class Tp_Blocks_Helper {
 					}
 
 					if ( ! current_user_can( 'read_post', $post_id ) && 'publish' !== $content_post->post_status ) {
+						wp_send_json_error( 'Block not available.' );
+						return;
+					}
+
+					// Password-protected patterns are only readable by users who can edit them.
+					if ( '' !== (string) $content_post->post_password && ! current_user_can( 'edit_post', $post_id ) ) {
 						wp_send_json_error( 'Block not available.' );
 						return;
 					}
